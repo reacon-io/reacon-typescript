@@ -1,10 +1,10 @@
 {
   "formatVersion": 1,
   "family": "typescript",
-  "packageVersion": "7.0.0-beta.1",
-  "canonicalVersion": "7.0.0-beta.1",
+  "packageVersion": "8.0.0-beta.1",
+  "canonicalVersion": "8.0.0-beta.1",
   "image": "node@sha256:a9f5f7c91a432850b2a8a7797adf5eadb6c733ceed61167806cee7ea7fbc29df",
-  "contractSha256": "81f91e8d21728d5cb9f6e68a24f72ae8b36d55ae0ef783da266a2145e7d14de4",
+  "contractSha256": "546f40915f59bce0fe69cb3cfadbce16ea34e56111a1582b3a69d77097d8b901",
   "recordingIndexSha256": "063ea925b10d8c658ad6438e472ac62d1ffa0519b848cfa00f1a13e2d2906279",
   "recordedScenarios": 242,
   "files": {
@@ -34,7 +34,7 @@
     "fixed-origin/proxy.mjs": "3adfbce107f0ff95bce3ffbbb84174f048f46fab77e7844c9069b1497b5d8a5b",
     "streams/fixed-origin/proxy.mjs": "3adfbce107f0ff95bce3ffbbb84174f048f46fab77e7844c9069b1497b5d8a5b",
     "http-typescript.test.mjs": "2d3747e91aece3c5bf2c43a9f18a0907f6d5e00e7265c0aa8fe2566b81ca5009",
-    "pagination-typescript.test.mjs": "6b62d6ead26c980eed5fc829c3085f78cf2724cb8735eebadf1df7d5be8cd906",
+    "pagination-typescript.test.mjs": "557a755f3d812425d1ef3a450231c0baf2349c1fbb1ea8022e0efc180fb437fc",
     "stream-node-package.mjs": "2ceeaae323831236c449cdc459d9f72f60064d594d3abd69693158d3c2b8decb",
     "stream-python-package.py": "d977782469f699b2d873e1051f8fc9e57062077a735d0f8fb328cde079b8dd77",
     "stream-ruby-package.rb": "e7cb06ffc005e2d303142ce692625dba418093ad7030fc9a9235b9a069ca29de",
@@ -90,7 +90,7 @@
       "esm"
     ],
     "minimumTests": 16,
-    "testSha256": "6b62d6ead26c980eed5fc829c3085f78cf2724cb8735eebadf1df7d5be8cd906"
+    "testSha256": "557a755f3d812425d1ef3a450231c0baf2349c1fbb1ea8022e0efc180fb437fc"
   },
   "evidence": "reviewed-response-package-consumers-and-synthetic-streaming",
   "streamingIsolation": "retained-packages-without-source",
