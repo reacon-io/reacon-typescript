@@ -13,13 +13,13 @@
  */
 
 import { mapValues } from '../runtime.js';
-import type { MailPostInboxByMessageIdResponse200Message } from './MailPostInboxByMessageIdResponse200Message.js';
+import type { MailInboxMessageRecord } from './MailInboxMessageRecord.js';
 import {
-    MailPostInboxByMessageIdResponse200MessageFromJSON,
-    MailPostInboxByMessageIdResponse200MessageFromJSONTyped,
-    MailPostInboxByMessageIdResponse200MessageToJSON,
-    MailPostInboxByMessageIdResponse200MessageToJSONTyped,
-} from './MailPostInboxByMessageIdResponse200Message.js';
+    MailInboxMessageRecordFromJSON,
+    MailInboxMessageRecordFromJSONTyped,
+    MailInboxMessageRecordToJSON,
+    MailInboxMessageRecordToJSONTyped,
+} from './MailInboxMessageRecord.js';
 
 /**
  * 
@@ -30,7 +30,7 @@ export interface MailPostInboxByMessageIdResponse200 {
     /**
      * 
      */
-    message: MailPostInboxByMessageIdResponse200Message | null;
+    message: MailInboxMessageRecord;
 }
 
 /**
@@ -51,7 +51,7 @@ export function MailPostInboxByMessageIdResponse200FromJSONTyped(json: any, igno
     }
     return {
         
-        'message': MailPostInboxByMessageIdResponse200MessageFromJSON(json['message']),
+        'message': MailInboxMessageRecordFromJSON(json['message']),
     };
 }
 
@@ -66,7 +66,7 @@ export function MailPostInboxByMessageIdResponse200ToJSONTyped(value?: MailPostI
 
     return {
         
-        'message': MailPostInboxByMessageIdResponse200MessageToJSON(value['message']),
+        'message': MailInboxMessageRecordToJSON(value['message']),
     };
 }
 

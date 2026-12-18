@@ -372,7 +372,6 @@ export * from './MailPostInboxByMessageIdReplyRequest.js';
 export * from './MailPostInboxByMessageIdReplyResponse200.js';
 export * from './MailPostInboxByMessageIdRequest.js';
 export * from './MailPostInboxByMessageIdResponse200.js';
-export * from './MailPostInboxByMessageIdResponse200Message.js';
 export * from './MailPostMailboxesManualRequest.js';
 export * from './MailPostMailboxesManualRequestImap.js';
 export * from './MailPostMailboxesManualRequestSmtp.js';
