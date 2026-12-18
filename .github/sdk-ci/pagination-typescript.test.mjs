@@ -98,16 +98,16 @@ test('email iteration requires explicit free-only mode or paid-request acknowled
   assert.equal(calls[0].url.searchParams.get('onlyIfFree'), 'true'); assert.equal(calls[0].url.searchParams.get('sourcesLimit'), '3');
 });
 test('email header cursor precedence advances without stale case-insensitive headers', async () => {
-  const { client, calls } = fixture([page([], 'second'), page([])], { headers: { 'x-lr-cursor': 'configured', 'x-lr-limit': '3' } });
-  await collect(client.emails.pages({ domain: 'example.invalid', cursor: 'query', xLrCursor: 'header', limit: 2, onlyIfFree: 'true' }));
-  assert.equal(calls[0].headers.get('x-lr-cursor'), 'header'); assert.equal(calls[1].headers.get('x-lr-cursor'), 'second');
+  const { client, calls } = fixture([page([], 'second'), page([])], { headers: { 'x-reacon-cursor': 'configured', 'x-reacon-limit': '3' } });
+  await collect(client.emails.pages({ domain: 'example.invalid', cursor: 'query', xReaconCursor: 'header', limit: 2, onlyIfFree: 'true' }));
+  assert.equal(calls[0].headers.get('x-reacon-cursor'), 'header'); assert.equal(calls[1].headers.get('x-reacon-cursor'), 'second');
   assert.equal(calls[1].url.searchParams.get('cursor'), 'second');
-  assert.equal(calls[0].headers.get('x-lr-limit'), '2'); assert.equal(calls[0].url.searchParams.get('limit'), '2');
+  assert.equal(calls[0].headers.get('x-reacon-limit'), '2'); assert.equal(calls[0].url.searchParams.get('limit'), '2');
 });
 test('mentions honor header limit precedence and keep email path encoding', async () => {
   const { client, calls } = fixture([page([], 'second'), page([])]);
-  await collect(client.emails.mentionPages({ email: 'name+fixture@example.invalid', limit: 1, xLrLimit: 3, xLrCursor: 'first' }));
-  assert.equal(calls[0].headers.get('x-lr-limit'), '3'); assert.equal(calls[1].headers.get('x-lr-cursor'), 'second');
+  await collect(client.emails.mentionPages({ email: 'name+fixture@example.invalid', limit: 1, xReaconLimit: 3, xReaconCursor: 'first' }));
+  assert.equal(calls[0].headers.get('x-reacon-limit'), '3'); assert.equal(calls[1].headers.get('x-reacon-cursor'), 'second');
   assert(calls[0].url.pathname.includes('name%2Bfixture%40example.invalid'));
 });
 test('server cannot cause items to exceed the configured bound', async () => {

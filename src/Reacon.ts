@@ -165,7 +165,7 @@ export interface EmailPaginationOptions extends PaginationOptions {
   /** Explicit acknowledgement that listEmails may spend credits on every page. Not a spending cap. */
   allowPaidRequests?: boolean;
 }
-type CursorRequest = { cursor?: string; limit?: number; offset?: number; xLrCursor?: string; xLrLimit?: number };
+type CursorRequest = { cursor?: string; limit?: number; offset?: number; xReaconCursor?: string; xReaconLimit?: number };
 type CursorPage = { results: unknown[]; nextCursor?: string | null };
 const bound = (value: number, name: string) => {
   if (!Number.isSafeInteger(value) || value < 0 || value > 1_000_000) throw new RangeError(`${name} must be an integer from 0 to 1000000`);
@@ -182,16 +182,16 @@ function cursorPages<Q extends CursorRequest, P extends CursorPage>(request: Q, 
   return (async function* () {
     const maxPages = bound(settings.maxPages ?? 100, 'maxPages'), maxItems = bound(settings.maxItems ?? 10000, 'maxItems');
     if (query.offset !== undefined) throw new TypeError('Cursor iterators do not accept offset; use the one-page method for offset pagination');
-    const pageSize = Math.min(query.limit ?? 100, query.xLrLimit ?? 500);
+    const pageSize = Math.min(query.limit ?? 100, query.xReaconLimit ?? 500);
     if (!Number.isSafeInteger(pageSize) || pageSize < 1 || pageSize > 500) throw new RangeError('Page size must be an integer from 1 to 500');
     const seen = new Set<string>();
-    const firstCursor = query.xLrCursor ?? query.cursor;
+    const firstCursor = query.xReaconCursor ?? query.cursor;
     if (firstCursor !== undefined) seen.add(firstCursor);
     let count = 0;
     for (let index = 0; index < maxPages && count < maxItems; index++) {
       cancelled(settings.signal);
       const limit = Math.min(pageSize, maxItems - count);
-      const page = await fetchPage({ ...query, limit, ...(query.xLrLimit !== undefined ? { xLrLimit: limit } : {}) }, settings);
+      const page = await fetchPage({ ...query, limit, ...(query.xReaconLimit !== undefined ? { xReaconLimit: limit } : {}) }, settings);
       cancelled(settings.signal);
       if (!Array.isArray(page.results) || page.results.length > limit) throw new ReaconProtocolError('Pagination response exceeds requested item bound');
       count += page.results.length;
@@ -201,7 +201,7 @@ function cursorPages<Q extends CursorRequest, P extends CursorPage>(request: Q, 
       if (next == null || index + 1 >= maxPages || count >= maxItems) return;
       if (seen.has(next)) throw new ReaconProtocolError('Repeated pagination cursor');
       seen.add(next); query.cursor = next;
-      if (query.xLrCursor !== undefined) query.xLrCursor = next;
+      if (query.xReaconCursor !== undefined) query.xReaconCursor = next;
     }
   })();
 }
@@ -223,16 +223,16 @@ export class EmailsClient extends EmailsApi {
       const headers = new Headers(init.headers);
       // Configuration headers may use different casing from generated headers.
       // Replace the effective values, avoiding a stale comma-joined cursor.
-      if (query.xLrCursor !== undefined) headers.set('X-LR-Cursor', query.xLrCursor);
-      if (query.xLrLimit !== undefined) headers.set('X-LR-Limit', String(query.xLrLimit));
+      if (query.xReaconCursor !== undefined) headers.set('X-Reacon-Cursor', query.xReaconCursor);
+      if (query.xReaconLimit !== undefined) headers.set('X-Reacon-Limit', String(query.xReaconLimit));
       return { headers, signal: settings.signal, timeoutMs: settings.timeoutMs, retry: false };
     };
   }
   private paginationRequest<Q extends CursorRequest>(request: Q): Q {
     const headers = new Headers(this.configuration.headers);
-    const cursor = request.xLrCursor ?? headers.get('X-LR-Cursor') ?? undefined;
-    const limit = request.xLrLimit ?? (headers.has('X-LR-Limit') ? Number(headers.get('X-LR-Limit')) : undefined);
-    return { ...request, xLrCursor: cursor, xLrLimit: limit };
+    const cursor = request.xReaconCursor ?? headers.get('X-Reacon-Cursor') ?? undefined;
+    const limit = request.xReaconLimit ?? (headers.has('X-Reacon-Limit') ? Number(headers.get('X-Reacon-Limit')) : undefined);
+    return { ...request, xReaconCursor: cursor, xReaconLimit: limit };
   }
   /** Every page may consume credits unless onlyIfFree is explicitly enabled. */
   pages(request: Omit<ListEmailsRequest, 'offset'>, options: EmailPaginationOptions = {}) {
@@ -247,7 +247,7 @@ export class EmailsClient extends EmailsApi {
   }
   mentionPages(request: ListEmailMentionsRequest, options: PaginationOptions = {}) {
     const query = this.paginationRequest(request);
-    if (query.xLrLimit !== undefined) query.limit = query.xLrLimit; // Mentions use header precedence, not the email-list minimum rule.
+    if (query.xReaconLimit !== undefined) query.limit = query.xReaconLimit; // Mentions use header precedence, not the email-list minimum rule.
     return cursorPages(query, options, (next, settings) => this.listEmailMentions(next, this.pageOverrides(next, settings)));
   }
   mentionItems(request: ListEmailMentionsRequest, options: PaginationOptions = {}) {

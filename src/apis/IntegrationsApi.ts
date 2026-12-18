@@ -496,23 +496,23 @@ export interface ExecuteIntegrationCapabilityOperationRequest {
     /**
      * Optional origin signing profile. If any origin header is present, all five are required.
      */
-    xLumenreachIntegration?: ExecuteIntegrationCapabilityOperationXLumenreachIntegrationEnum;
+    xReaconIntegration?: ExecuteIntegrationCapabilityOperationXReaconIntegrationEnum;
     /**
      * Required together with the other Segment origin headers when origin signing is used.
      */
-    xLumenreachInstallId?: string;
+    xReaconInstallId?: string;
     /**
      * Required together with the other Segment origin headers when origin signing is used.
      */
-    xLumenreachTimestamp?: string;
+    xReaconTimestamp?: string;
     /**
      * Required together with the other Segment origin headers when origin signing is used.
      */
-    xLumenreachEventId?: string;
+    xReaconEventId?: string;
     /**
      * Required together with the other Segment origin headers when origin signing is used.
      */
-    xLumenreachSignature?: string;
+    xReaconSignature?: string;
 }
 
 export interface GetAirtableMappingOptionsRequest {
@@ -1245,11 +1245,11 @@ export interface IntegrationsApiInterface {
      * Creates request options for executeIntegrationCapability without sending the request
      * @param {'email.find' | 'email.verify' | 'domain.search'} capability 
      * @param {ExecuteIntegrationCapabilityRequest} executeIntegrationCapabilityRequest 
-     * @param {'segment'} [xLumenreachIntegration] Optional origin signing profile. If any origin header is present, all five are required.
-     * @param {string} [xLumenreachInstallId] Required together with the other Segment origin headers when origin signing is used.
-     * @param {string} [xLumenreachTimestamp] Required together with the other Segment origin headers when origin signing is used.
-     * @param {string} [xLumenreachEventId] Required together with the other Segment origin headers when origin signing is used.
-     * @param {string} [xLumenreachSignature] Required together with the other Segment origin headers when origin signing is used.
+     * @param {'segment'} [xReaconIntegration] Optional origin signing profile. If any origin header is present, all five are required.
+     * @param {string} [xReaconInstallId] Required together with the other Segment origin headers when origin signing is used.
+     * @param {string} [xReaconTimestamp] Required together with the other Segment origin headers when origin signing is used.
+     * @param {string} [xReaconEventId] Required together with the other Segment origin headers when origin signing is used.
+     * @param {string} [xReaconSignature] Required together with the other Segment origin headers when origin signing is used.
      * @throws {RequiredError}
      * @memberof IntegrationsApiInterface
      */
@@ -1260,11 +1260,11 @@ export interface IntegrationsApiInterface {
      * @summary Execute an integration capability
      * @param {'email.find' | 'email.verify' | 'domain.search'} capability 
      * @param {ExecuteIntegrationCapabilityRequest} executeIntegrationCapabilityRequest 
-     * @param {'segment'} [xLumenreachIntegration] Optional origin signing profile. If any origin header is present, all five are required.
-     * @param {string} [xLumenreachInstallId] Required together with the other Segment origin headers when origin signing is used.
-     * @param {string} [xLumenreachTimestamp] Required together with the other Segment origin headers when origin signing is used.
-     * @param {string} [xLumenreachEventId] Required together with the other Segment origin headers when origin signing is used.
-     * @param {string} [xLumenreachSignature] Required together with the other Segment origin headers when origin signing is used.
+     * @param {'segment'} [xReaconIntegration] Optional origin signing profile. If any origin header is present, all five are required.
+     * @param {string} [xReaconInstallId] Required together with the other Segment origin headers when origin signing is used.
+     * @param {string} [xReaconTimestamp] Required together with the other Segment origin headers when origin signing is used.
+     * @param {string} [xReaconEventId] Required together with the other Segment origin headers when origin signing is used.
+     * @param {string} [xReaconSignature] Required together with the other Segment origin headers when origin signing is used.
      * @param {*} [options] Override http request option.
      * @throws {RequiredError}
      * @memberof IntegrationsApiInterface
@@ -2952,24 +2952,24 @@ export class IntegrationsApi extends runtime.BaseAPI implements IntegrationsApiI
 
         headerParameters['Content-Type'] = 'application/json';
 
-        if (requestParameters['xLumenreachIntegration'] != null) {
-            headerParameters['x-lumenreach-integration'] = String(requestParameters['xLumenreachIntegration']);
+        if (requestParameters['xReaconIntegration'] != null) {
+            headerParameters['x-reacon-integration'] = String(requestParameters['xReaconIntegration']);
         }
 
-        if (requestParameters['xLumenreachInstallId'] != null) {
-            headerParameters['x-lumenreach-install-id'] = String(requestParameters['xLumenreachInstallId']);
+        if (requestParameters['xReaconInstallId'] != null) {
+            headerParameters['x-reacon-install-id'] = String(requestParameters['xReaconInstallId']);
         }
 
-        if (requestParameters['xLumenreachTimestamp'] != null) {
-            headerParameters['x-lumenreach-timestamp'] = String(requestParameters['xLumenreachTimestamp']);
+        if (requestParameters['xReaconTimestamp'] != null) {
+            headerParameters['x-reacon-timestamp'] = String(requestParameters['xReaconTimestamp']);
         }
 
-        if (requestParameters['xLumenreachEventId'] != null) {
-            headerParameters['x-lumenreach-event-id'] = String(requestParameters['xLumenreachEventId']);
+        if (requestParameters['xReaconEventId'] != null) {
+            headerParameters['x-reacon-event-id'] = String(requestParameters['xReaconEventId']);
         }
 
-        if (requestParameters['xLumenreachSignature'] != null) {
-            headerParameters['x-lumenreach-signature'] = String(requestParameters['xLumenreachSignature']);
+        if (requestParameters['xReaconSignature'] != null) {
+            headerParameters['x-reacon-signature'] = String(requestParameters['xReaconSignature']);
         }
 
         if (this.configuration && this.configuration.apiKey) {
@@ -4589,10 +4589,10 @@ export type ExecuteIntegrationCapabilityOperationCapabilityEnum = typeof Execute
 /**
  * @export
  */
-export const ExecuteIntegrationCapabilityOperationXLumenreachIntegrationEnum = {
+export const ExecuteIntegrationCapabilityOperationXReaconIntegrationEnum = {
     Segment: 'segment',
 } as const;
-export type ExecuteIntegrationCapabilityOperationXLumenreachIntegrationEnum = typeof ExecuteIntegrationCapabilityOperationXLumenreachIntegrationEnum[keyof typeof ExecuteIntegrationCapabilityOperationXLumenreachIntegrationEnum];
+export type ExecuteIntegrationCapabilityOperationXReaconIntegrationEnum = typeof ExecuteIntegrationCapabilityOperationXReaconIntegrationEnum[keyof typeof ExecuteIntegrationCapabilityOperationXReaconIntegrationEnum];
 /**
  * @export
  */

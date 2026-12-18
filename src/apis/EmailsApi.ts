@@ -67,11 +67,11 @@ export interface ListEmailMentionsRequest {
     /**
      * Overrides the query limit, then bounded to 1–500.
      */
-    xLrLimit?: number;
+    xReaconLimit?: number;
     /**
      * Overrides the query cursor.
      */
-    xLrCursor?: string;
+    xReaconCursor?: string;
 }
 
 export interface ListEmailsRequest {
@@ -102,11 +102,11 @@ export interface ListEmailsRequest {
     /**
      * Overrides the query cursor.
      */
-    xLrCursor?: string;
+    xReaconCursor?: string;
     /**
      * Page size; capped by the query limit when both are provided.
      */
-    xLrLimit?: number;
+    xReaconLimit?: number;
 }
 
 export interface RevealEmailRequest {
@@ -121,7 +121,7 @@ export interface RevealEmailRequest {
     /**
      * Overrides the query limit, then bounded to 1–500.
      */
-    xLrLimit?: number;
+    xReaconLimit?: number;
 }
 
 export interface RevealEmailByIdRequest {
@@ -136,7 +136,7 @@ export interface RevealEmailByIdRequest {
     /**
      * Overrides the query limit, then bounded to 1–500.
      */
-    xLrLimit?: number;
+    xReaconLimit?: number;
 }
 
 /**
@@ -175,21 +175,21 @@ export interface EmailsApiInterface {
      * @param {string} email 
      * @param {number} [limit] 
      * @param {string} [cursor] 
-     * @param {number} [xLrLimit] Overrides the query limit, then bounded to 1–500.
-     * @param {string} [xLrCursor] Overrides the query cursor.
+     * @param {number} [xReaconLimit] Overrides the query limit, then bounded to 1–500.
+     * @param {string} [xReaconCursor] Overrides the query cursor.
      * @throws {RequiredError}
      * @memberof EmailsApiInterface
      */
     listEmailMentionsRequestOpts(requestParameters: ListEmailMentionsRequest): Promise<runtime.RequestOpts>;
 
     /**
-     * Returns a cursor page of source mentions. X-LR-Cursor and X-LR-Limit override query values. A full page can carry a cursor even if the next page is empty; continue until nextCursor is null.
+     * Returns a cursor page of source mentions. X-Reacon-Cursor and X-Reacon-Limit override query values. A full page can carry a cursor even if the next page is empty; continue until nextCursor is null.
      * @summary List sources mentioning an email
      * @param {string} email 
      * @param {number} [limit] 
      * @param {string} [cursor] 
-     * @param {number} [xLrLimit] Overrides the query limit, then bounded to 1–500.
-     * @param {string} [xLrCursor] Overrides the query cursor.
+     * @param {number} [xReaconLimit] Overrides the query limit, then bounded to 1–500.
+     * @param {string} [xReaconCursor] Overrides the query cursor.
      * @param {*} [options] Override http request option.
      * @throws {RequiredError}
      * @memberof EmailsApiInterface
@@ -197,7 +197,7 @@ export interface EmailsApiInterface {
     listEmailMentionsRaw(requestParameters: ListEmailMentionsRequest, initOverrides?: runtime.RequestOptions | runtime.InitOverrideFunction): Promise<runtime.ApiResponse<EmailMentionsPage>>;
 
     /**
-     * Returns a cursor page of source mentions. X-LR-Cursor and X-LR-Limit override query values. A full page can carry a cursor even if the next page is empty; continue until nextCursor is null.
+     * Returns a cursor page of source mentions. X-Reacon-Cursor and X-Reacon-Limit override query values. A full page can carry a cursor even if the next page is empty; continue until nextCursor is null.
      * List sources mentioning an email
      */
     listEmailMentions(requestParameters: ListEmailMentionsRequest, initOverrides?: runtime.RequestOptions | runtime.InitOverrideFunction): Promise<EmailMentionsPage>;
@@ -210,15 +210,15 @@ export interface EmailsApiInterface {
      * @param {string} [cursor] 
      * @param {number} [sourcesLimit] 
      * @param {'true' | 'false'} [onlyIfFree] 
-     * @param {string} [xLrCursor] Overrides the query cursor.
-     * @param {number} [xLrLimit] Page size; capped by the query limit when both are provided.
+     * @param {string} [xReaconCursor] Overrides the query cursor.
+     * @param {number} [xReaconLimit] Page size; capped by the query limit when both are provided.
      * @throws {RequiredError}
      * @memberof EmailsApiInterface
      */
     listEmailsRequestOpts(requestParameters: ListEmailsRequest): Promise<runtime.RequestOpts>;
 
     /**
-     * Lists emails and optional sources. This request may consume credits even though it uses GET. The nextCursor value is null at the end. X-LR-Cursor overrides cursor; when both limits are present, the smaller limit applies. Do not automatically retry a failed or interrupted request.
+     * Lists emails and optional sources. This request may consume credits even though it uses GET. The nextCursor value is null at the end. X-Reacon-Cursor overrides cursor; when both limits are present, the smaller limit applies. Do not automatically retry a failed or interrupted request.
      * @summary List and reveal emails for a domain
      * @param {string} domain 
      * @param {number} [limit] 
@@ -226,8 +226,8 @@ export interface EmailsApiInterface {
      * @param {string} [cursor] 
      * @param {number} [sourcesLimit] 
      * @param {'true' | 'false'} [onlyIfFree] 
-     * @param {string} [xLrCursor] Overrides the query cursor.
-     * @param {number} [xLrLimit] Page size; capped by the query limit when both are provided.
+     * @param {string} [xReaconCursor] Overrides the query cursor.
+     * @param {number} [xReaconLimit] Page size; capped by the query limit when both are provided.
      * @param {*} [options] Override http request option.
      * @throws {RequiredError}
      * @memberof EmailsApiInterface
@@ -235,7 +235,7 @@ export interface EmailsApiInterface {
     listEmailsRaw(requestParameters: ListEmailsRequest, initOverrides?: runtime.RequestOptions | runtime.InitOverrideFunction): Promise<runtime.ApiResponse<EmailPage>>;
 
     /**
-     * Lists emails and optional sources. This request may consume credits even though it uses GET. The nextCursor value is null at the end. X-LR-Cursor overrides cursor; when both limits are present, the smaller limit applies. Do not automatically retry a failed or interrupted request.
+     * Lists emails and optional sources. This request may consume credits even though it uses GET. The nextCursor value is null at the end. X-Reacon-Cursor overrides cursor; when both limits are present, the smaller limit applies. Do not automatically retry a failed or interrupted request.
      * List and reveal emails for a domain
      */
     listEmails(requestParameters: ListEmailsRequest, initOverrides?: runtime.RequestOptions | runtime.InitOverrideFunction): Promise<EmailPage>;
@@ -244,7 +244,7 @@ export interface EmailsApiInterface {
      * Creates request options for revealEmail without sending the request
      * @param {string} email 
      * @param {number} [limit] 
-     * @param {number} [xLrLimit] Overrides the query limit, then bounded to 1–500.
+     * @param {number} [xReaconLimit] Overrides the query limit, then bounded to 1–500.
      * @throws {RequiredError}
      * @memberof EmailsApiInterface
      */
@@ -255,7 +255,7 @@ export interface EmailsApiInterface {
      * @summary Reveal an email profile
      * @param {string} email 
      * @param {number} [limit] 
-     * @param {number} [xLrLimit] Overrides the query limit, then bounded to 1–500.
+     * @param {number} [xReaconLimit] Overrides the query limit, then bounded to 1–500.
      * @param {*} [options] Override http request option.
      * @throws {RequiredError}
      * @memberof EmailsApiInterface
@@ -272,7 +272,7 @@ export interface EmailsApiInterface {
      * Creates request options for revealEmailById without sending the request
      * @param {string} id 
      * @param {number} [limit] 
-     * @param {number} [xLrLimit] Overrides the query limit, then bounded to 1–500.
+     * @param {number} [xReaconLimit] Overrides the query limit, then bounded to 1–500.
      * @throws {RequiredError}
      * @memberof EmailsApiInterface
      */
@@ -283,7 +283,7 @@ export interface EmailsApiInterface {
      * @summary Reveal an email profile by ID
      * @param {string} id 
      * @param {number} [limit] 
-     * @param {number} [xLrLimit] Overrides the query limit, then bounded to 1–500.
+     * @param {number} [xReaconLimit] Overrides the query limit, then bounded to 1–500.
      * @param {*} [options] Override http request option.
      * @throws {RequiredError}
      * @memberof EmailsApiInterface
@@ -377,12 +377,12 @@ export class EmailsApi extends runtime.BaseAPI implements EmailsApiInterface {
 
         const headerParameters: runtime.HTTPHeaders = {};
 
-        if (requestParameters['xLrLimit'] != null) {
-            headerParameters['x-lr-limit'] = String(requestParameters['xLrLimit']);
+        if (requestParameters['xReaconLimit'] != null) {
+            headerParameters['x-reacon-limit'] = String(requestParameters['xReaconLimit']);
         }
 
-        if (requestParameters['xLrCursor'] != null) {
-            headerParameters['x-lr-cursor'] = String(requestParameters['xLrCursor']);
+        if (requestParameters['xReaconCursor'] != null) {
+            headerParameters['x-reacon-cursor'] = String(requestParameters['xReaconCursor']);
         }
 
         if (this.configuration && this.configuration.apiKey) {
@@ -402,7 +402,7 @@ export class EmailsApi extends runtime.BaseAPI implements EmailsApiInterface {
     }
 
     /**
-     * Returns a cursor page of source mentions. X-LR-Cursor and X-LR-Limit override query values. A full page can carry a cursor even if the next page is empty; continue until nextCursor is null.
+     * Returns a cursor page of source mentions. X-Reacon-Cursor and X-Reacon-Limit override query values. A full page can carry a cursor even if the next page is empty; continue until nextCursor is null.
      * List sources mentioning an email
      */
     async listEmailMentionsRaw(requestParameters: ListEmailMentionsRequest, initOverrides?: runtime.RequestOptions | runtime.InitOverrideFunction): Promise<runtime.ApiResponse<EmailMentionsPage>> {
@@ -413,7 +413,7 @@ export class EmailsApi extends runtime.BaseAPI implements EmailsApiInterface {
     }
 
     /**
-     * Returns a cursor page of source mentions. X-LR-Cursor and X-LR-Limit override query values. A full page can carry a cursor even if the next page is empty; continue until nextCursor is null.
+     * Returns a cursor page of source mentions. X-Reacon-Cursor and X-Reacon-Limit override query values. A full page can carry a cursor even if the next page is empty; continue until nextCursor is null.
      * List sources mentioning an email
      */
     async listEmailMentions(requestParameters: ListEmailMentionsRequest, initOverrides?: runtime.RequestOptions | runtime.InitOverrideFunction): Promise<EmailMentionsPage> {
@@ -460,12 +460,12 @@ export class EmailsApi extends runtime.BaseAPI implements EmailsApiInterface {
 
         const headerParameters: runtime.HTTPHeaders = {};
 
-        if (requestParameters['xLrCursor'] != null) {
-            headerParameters['x-lr-cursor'] = String(requestParameters['xLrCursor']);
+        if (requestParameters['xReaconCursor'] != null) {
+            headerParameters['x-reacon-cursor'] = String(requestParameters['xReaconCursor']);
         }
 
-        if (requestParameters['xLrLimit'] != null) {
-            headerParameters['x-lr-limit'] = String(requestParameters['xLrLimit']);
+        if (requestParameters['xReaconLimit'] != null) {
+            headerParameters['x-reacon-limit'] = String(requestParameters['xReaconLimit']);
         }
 
         if (this.configuration && this.configuration.apiKey) {
@@ -484,7 +484,7 @@ export class EmailsApi extends runtime.BaseAPI implements EmailsApiInterface {
     }
 
     /**
-     * Lists emails and optional sources. This request may consume credits even though it uses GET. The nextCursor value is null at the end. X-LR-Cursor overrides cursor; when both limits are present, the smaller limit applies. Do not automatically retry a failed or interrupted request.
+     * Lists emails and optional sources. This request may consume credits even though it uses GET. The nextCursor value is null at the end. X-Reacon-Cursor overrides cursor; when both limits are present, the smaller limit applies. Do not automatically retry a failed or interrupted request.
      * List and reveal emails for a domain
      */
     async listEmailsRaw(requestParameters: ListEmailsRequest, initOverrides?: runtime.RequestOptions | runtime.InitOverrideFunction): Promise<runtime.ApiResponse<EmailPage>> {
@@ -495,7 +495,7 @@ export class EmailsApi extends runtime.BaseAPI implements EmailsApiInterface {
     }
 
     /**
-     * Lists emails and optional sources. This request may consume credits even though it uses GET. The nextCursor value is null at the end. X-LR-Cursor overrides cursor; when both limits are present, the smaller limit applies. Do not automatically retry a failed or interrupted request.
+     * Lists emails and optional sources. This request may consume credits even though it uses GET. The nextCursor value is null at the end. X-Reacon-Cursor overrides cursor; when both limits are present, the smaller limit applies. Do not automatically retry a failed or interrupted request.
      * List and reveal emails for a domain
      */
     async listEmails(requestParameters: ListEmailsRequest, initOverrides?: runtime.RequestOptions | runtime.InitOverrideFunction): Promise<EmailPage> {
@@ -522,8 +522,8 @@ export class EmailsApi extends runtime.BaseAPI implements EmailsApiInterface {
 
         const headerParameters: runtime.HTTPHeaders = {};
 
-        if (requestParameters['xLrLimit'] != null) {
-            headerParameters['x-lr-limit'] = String(requestParameters['xLrLimit']);
+        if (requestParameters['xReaconLimit'] != null) {
+            headerParameters['x-reacon-limit'] = String(requestParameters['xReaconLimit']);
         }
 
         if (this.configuration && this.configuration.apiKey) {
@@ -581,8 +581,8 @@ export class EmailsApi extends runtime.BaseAPI implements EmailsApiInterface {
 
         const headerParameters: runtime.HTTPHeaders = {};
 
-        if (requestParameters['xLrLimit'] != null) {
-            headerParameters['x-lr-limit'] = String(requestParameters['xLrLimit']);
+        if (requestParameters['xReaconLimit'] != null) {
+            headerParameters['x-reacon-limit'] = String(requestParameters['xReaconLimit']);
         }
 
         if (this.configuration && this.configuration.apiKey) {
