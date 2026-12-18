@@ -390,7 +390,6 @@ src/models/MailPostInboxByMessageIdReplyRequest.ts
 src/models/MailPostInboxByMessageIdReplyResponse200.ts
 src/models/MailPostInboxByMessageIdRequest.ts
 src/models/MailPostInboxByMessageIdResponse200.ts
-src/models/MailPostInboxByMessageIdResponse200Message.ts
 src/models/MailPostMailboxesManualRequest.ts
 src/models/MailPostMailboxesManualRequestImap.ts
 src/models/MailPostMailboxesManualRequestSmtp.ts
