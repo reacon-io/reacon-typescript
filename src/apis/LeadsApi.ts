@@ -160,7 +160,7 @@ export interface UpdateLeadOperationRequest {
     /**
      * 
      */
-    updateLeadRequest: UpdateLeadRequest;
+    updateLeadRequest?: UpdateLeadRequest;
 }
 
 /**
@@ -317,7 +317,7 @@ export interface LeadsApiInterface {
     /**
      * Creates request options for updateLead without sending the request
      * @param {string} leadId 
-     * @param {UpdateLeadRequest} updateLeadRequest 
+     * @param {UpdateLeadRequest} [updateLeadRequest] 
      * @throws {RequiredError}
      * @memberof LeadsApiInterface
      */
@@ -327,7 +327,7 @@ export interface LeadsApiInterface {
      * Updates a lead visible to the authenticated team and returns the updated lead envelope. This endpoint uses POST. Missing leads or an update with no changes can return 404; do not automatically replay.
      * @summary Update a lead
      * @param {string} leadId 
-     * @param {UpdateLeadRequest} updateLeadRequest 
+     * @param {UpdateLeadRequest} [updateLeadRequest] 
      * @param {*} [options] Override http request option.
      * @throws {RequiredError}
      * @memberof LeadsApiInterface
@@ -680,13 +680,6 @@ export class LeadsApi extends runtime.BaseAPI implements LeadsApiInterface {
             throw new runtime.RequiredError(
                 'leadId',
                 'Required parameter "leadId" was null or undefined when calling updateLead().'
-            );
-        }
-
-        if (requestParameters['updateLeadRequest'] == null) {
-            throw new runtime.RequiredError(
-                'updateLeadRequest',
-                'Required parameter "updateLeadRequest" was null or undefined when calling updateLead().'
             );
         }
 
