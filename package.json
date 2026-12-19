@@ -1,6 +1,6 @@
 {
   "name": "@reacon-io/sdk",
-  "version": "10.0.0-beta.1",
+  "version": "10.0.0-beta.5",
   "description": "Official Reacon API client for TypeScript and JavaScript",
   "author": "Reacon contributors",
   "repository": {
