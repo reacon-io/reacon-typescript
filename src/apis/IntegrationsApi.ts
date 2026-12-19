@@ -608,7 +608,7 @@ export interface LinkMcpIdentityOperationRequest {
     /**
      * 
      */
-    linkMcpIdentityRequest: LinkMcpIdentityRequest;
+    linkMcpIdentityRequest?: LinkMcpIdentityRequest;
 }
 
 export interface ListIntegrationConnectionsRequest {
@@ -667,7 +667,7 @@ export interface PreviewSheetWorkflowOperationRequest {
     /**
      * 
      */
-    previewSheetWorkflowRequest: PreviewSheetWorkflowRequest;
+    previewSheetWorkflowRequest?: PreviewSheetWorkflowRequest;
 }
 
 export interface QueueIntegrationLeadExportOperationRequest {
@@ -682,7 +682,7 @@ export interface QueueIntegrationLeadExportOperationRequest {
     /**
      * 
      */
-    queueIntegrationLeadExportRequest: QueueIntegrationLeadExportRequest | null;
+    queueIntegrationLeadExportRequest?: QueueIntegrationLeadExportRequest | null;
 }
 
 export interface QueueNotificationTestOperationRequest {
@@ -697,7 +697,7 @@ export interface QueueNotificationTestOperationRequest {
     /**
      * 
      */
-    queueNotificationTestRequest: QueueNotificationTestRequest;
+    queueNotificationTestRequest?: QueueNotificationTestRequest;
 }
 
 export interface RotateCodaCredentialOperationRequest {
@@ -742,7 +742,7 @@ export interface RunSheetWorkflowOperationRequest {
     /**
      * 
      */
-    runSheetWorkflowRequest: RunSheetWorkflowRequest;
+    runSheetWorkflowRequest?: RunSheetWorkflowRequest;
 }
 
 export interface SaveSheetWorkflowOperationRequest {
@@ -764,7 +764,7 @@ export interface StartAttioOAuthOperationRequest {
     /**
      * 
      */
-    startAttioOAuthRequest: StartAttioOAuthRequest;
+    startAttioOAuthRequest?: StartAttioOAuthRequest;
 }
 
 export interface StartGoogleSheetsOAuthOperationRequest {
@@ -775,7 +775,7 @@ export interface StartGoogleSheetsOAuthOperationRequest {
     /**
      * 
      */
-    startGoogleSheetsOAuthRequest: StartGoogleSheetsOAuthRequest;
+    startGoogleSheetsOAuthRequest?: StartGoogleSheetsOAuthRequest;
 }
 
 export interface StartIntegrationOAuthOperationRequest {
@@ -790,7 +790,7 @@ export interface StartIntegrationOAuthOperationRequest {
     /**
      * 
      */
-    startIntegrationOAuthRequest: StartIntegrationOAuthRequest;
+    startIntegrationOAuthRequest?: StartIntegrationOAuthRequest;
 }
 
 export interface TestIntegrationConnectionRequest {
@@ -1466,7 +1466,7 @@ export interface IntegrationsApiInterface {
     /**
      * Creates request options for linkMcpIdentity without sending the request
      * @param {string} teamId 
-     * @param {LinkMcpIdentityRequest} linkMcpIdentityRequest 
+     * @param {LinkMcpIdentityRequest} [linkMcpIdentityRequest] 
      * @throws {RequiredError}
      * @memberof IntegrationsApiInterface
      */
@@ -1476,7 +1476,7 @@ export interface IntegrationsApiInterface {
      * Requires X-API-Key and a separate verified OIDC token in Authorization: Bearer. Requested scopes must be a subset of the verified token scopes. Omission uses the token scopes. Returns 503 when MCP OIDC is not configured.
      * @summary Link an MCP identity
      * @param {string} teamId 
-     * @param {LinkMcpIdentityRequest} linkMcpIdentityRequest 
+     * @param {LinkMcpIdentityRequest} [linkMcpIdentityRequest] 
      * @param {*} [options] Override http request option.
      * @throws {RequiredError}
      * @memberof IntegrationsApiInterface
@@ -1619,7 +1619,7 @@ export interface IntegrationsApiInterface {
      * Creates request options for previewSheetWorkflow without sending the request
      * @param {string} teamId 
      * @param {string} workflowId 
-     * @param {PreviewSheetWorkflowRequest} previewSheetWorkflowRequest 
+     * @param {PreviewSheetWorkflowRequest} [previewSheetWorkflowRequest] 
      * @throws {RequiredError}
      * @memberof IntegrationsApiInterface
      */
@@ -1630,7 +1630,7 @@ export interface IntegrationsApiInterface {
      * @summary Preview spreadsheet workflow inputs
      * @param {string} teamId 
      * @param {string} workflowId 
-     * @param {PreviewSheetWorkflowRequest} previewSheetWorkflowRequest 
+     * @param {PreviewSheetWorkflowRequest} [previewSheetWorkflowRequest] 
      * @param {*} [options] Override http request option.
      * @throws {RequiredError}
      * @memberof IntegrationsApiInterface
@@ -1647,7 +1647,7 @@ export interface IntegrationsApiInterface {
      * Creates request options for queueIntegrationLeadExport without sending the request
      * @param {string} teamId 
      * @param {string} connectionId 
-     * @param {QueueIntegrationLeadExportRequest} queueIntegrationLeadExportRequest 
+     * @param {QueueIntegrationLeadExportRequest} [queueIntegrationLeadExportRequest] 
      * @throws {RequiredError}
      * @memberof IntegrationsApiInterface
      */
@@ -1658,7 +1658,7 @@ export interface IntegrationsApiInterface {
      * @summary Queue lead export to an integration
      * @param {string} teamId 
      * @param {string} connectionId 
-     * @param {QueueIntegrationLeadExportRequest} queueIntegrationLeadExportRequest 
+     * @param {QueueIntegrationLeadExportRequest} [queueIntegrationLeadExportRequest] 
      * @param {*} [options] Override http request option.
      * @throws {RequiredError}
      * @memberof IntegrationsApiInterface
@@ -1675,7 +1675,7 @@ export interface IntegrationsApiInterface {
      * Creates request options for queueNotificationTest without sending the request
      * @param {string} teamId 
      * @param {string} connectionId 
-     * @param {QueueNotificationTestRequest} queueNotificationTestRequest 
+     * @param {QueueNotificationTestRequest} [queueNotificationTestRequest] 
      * @throws {RequiredError}
      * @memberof IntegrationsApiInterface
      */
@@ -1686,7 +1686,7 @@ export interface IntegrationsApiInterface {
      * @summary Queue a test notification
      * @param {string} teamId 
      * @param {string} connectionId 
-     * @param {QueueNotificationTestRequest} queueNotificationTestRequest 
+     * @param {QueueNotificationTestRequest} [queueNotificationTestRequest] 
      * @param {*} [options] Override http request option.
      * @throws {RequiredError}
      * @memberof IntegrationsApiInterface
@@ -1759,7 +1759,7 @@ export interface IntegrationsApiInterface {
      * Creates request options for runSheetWorkflow without sending the request
      * @param {string} teamId 
      * @param {string} workflowId 
-     * @param {RunSheetWorkflowRequest} runSheetWorkflowRequest 
+     * @param {RunSheetWorkflowRequest} [runSheetWorkflowRequest] 
      * @throws {RequiredError}
      * @memberof IntegrationsApiInterface
      */
@@ -1770,7 +1770,7 @@ export interface IntegrationsApiInterface {
      * @summary Queue a spreadsheet workflow
      * @param {string} teamId 
      * @param {string} workflowId 
-     * @param {RunSheetWorkflowRequest} runSheetWorkflowRequest 
+     * @param {RunSheetWorkflowRequest} [runSheetWorkflowRequest] 
      * @param {*} [options] Override http request option.
      * @throws {RequiredError}
      * @memberof IntegrationsApiInterface
@@ -1812,7 +1812,7 @@ export interface IntegrationsApiInterface {
     /**
      * Creates request options for startAttioOAuth without sending the request
      * @param {string} teamId 
-     * @param {StartAttioOAuthRequest} startAttioOAuthRequest 
+     * @param {StartAttioOAuthRequest} [startAttioOAuthRequest] 
      * @throws {RequiredError}
      * @memberof IntegrationsApiInterface
      */
@@ -1822,7 +1822,7 @@ export interface IntegrationsApiInterface {
      * Creates an authorization transaction and returns its URL and expiry. Complete consent in a browser.
      * @summary Start Attio authorization
      * @param {string} teamId 
-     * @param {StartAttioOAuthRequest} startAttioOAuthRequest 
+     * @param {StartAttioOAuthRequest} [startAttioOAuthRequest] 
      * @param {*} [options] Override http request option.
      * @throws {RequiredError}
      * @memberof IntegrationsApiInterface
@@ -1838,7 +1838,7 @@ export interface IntegrationsApiInterface {
     /**
      * Creates request options for startGoogleSheetsOAuth without sending the request
      * @param {string} teamId 
-     * @param {StartGoogleSheetsOAuthRequest} startGoogleSheetsOAuthRequest 
+     * @param {StartGoogleSheetsOAuthRequest} [startGoogleSheetsOAuthRequest] 
      * @throws {RequiredError}
      * @memberof IntegrationsApiInterface
      */
@@ -1848,7 +1848,7 @@ export interface IntegrationsApiInterface {
      * Creates a short-lived authorization transaction. Open authorizationUrl in a browser to complete provider consent before using the resulting connection.
      * @summary Start Google Sheets authorization
      * @param {string} teamId 
-     * @param {StartGoogleSheetsOAuthRequest} startGoogleSheetsOAuthRequest 
+     * @param {StartGoogleSheetsOAuthRequest} [startGoogleSheetsOAuthRequest] 
      * @param {*} [options] Override http request option.
      * @throws {RequiredError}
      * @memberof IntegrationsApiInterface
@@ -1865,7 +1865,7 @@ export interface IntegrationsApiInterface {
      * Creates request options for startIntegrationOAuth without sending the request
      * @param {string} teamId 
      * @param {'microsoft_excel' | 'airtable' | 'salesforce' | 'hubspot' | 'pipedrive' | 'zoho' | 'close' | 'dynamics' | 'copper' | 'notion' | 'slack' | 'webflow' | 'typeform'} provider 
-     * @param {StartIntegrationOAuthRequest} startIntegrationOAuthRequest 
+     * @param {StartIntegrationOAuthRequest} [startIntegrationOAuthRequest] 
      * @throws {RequiredError}
      * @memberof IntegrationsApiInterface
      */
@@ -1876,7 +1876,7 @@ export interface IntegrationsApiInterface {
      * @summary Start provider authorization
      * @param {string} teamId 
      * @param {'microsoft_excel' | 'airtable' | 'salesforce' | 'hubspot' | 'pipedrive' | 'zoho' | 'close' | 'dynamics' | 'copper' | 'notion' | 'slack' | 'webflow' | 'typeform'} provider 
-     * @param {StartIntegrationOAuthRequest} startIntegrationOAuthRequest 
+     * @param {StartIntegrationOAuthRequest} [startIntegrationOAuthRequest] 
      * @param {*} [options] Override http request option.
      * @throws {RequiredError}
      * @memberof IntegrationsApiInterface
@@ -3447,13 +3447,6 @@ export class IntegrationsApi extends runtime.BaseAPI implements IntegrationsApiI
             );
         }
 
-        if (requestParameters['linkMcpIdentityRequest'] == null) {
-            throw new runtime.RequiredError(
-                'linkMcpIdentityRequest',
-                'Required parameter "linkMcpIdentityRequest" was null or undefined when calling linkMcpIdentity().'
-            );
-        }
-
         const queryParameters: any = {};
 
         const headerParameters: runtime.HTTPHeaders = {};
@@ -3786,13 +3779,6 @@ export class IntegrationsApi extends runtime.BaseAPI implements IntegrationsApiI
             );
         }
 
-        if (requestParameters['previewSheetWorkflowRequest'] == null) {
-            throw new runtime.RequiredError(
-                'previewSheetWorkflowRequest',
-                'Required parameter "previewSheetWorkflowRequest" was null or undefined when calling previewSheetWorkflow().'
-            );
-        }
-
         const queryParameters: any = {};
 
         const headerParameters: runtime.HTTPHeaders = {};
@@ -3855,13 +3841,6 @@ export class IntegrationsApi extends runtime.BaseAPI implements IntegrationsApiI
             );
         }
 
-        if (requestParameters['queueIntegrationLeadExportRequest'] === undefined) {
-            throw new runtime.RequiredError(
-                'queueIntegrationLeadExportRequest',
-                'Required parameter "queueIntegrationLeadExportRequest" was undefined when calling queueIntegrationLeadExport().'
-            );
-        }
-
         const queryParameters: any = {};
 
         const headerParameters: runtime.HTTPHeaders = {};
@@ -3921,13 +3900,6 @@ export class IntegrationsApi extends runtime.BaseAPI implements IntegrationsApiI
             throw new runtime.RequiredError(
                 'connectionId',
                 'Required parameter "connectionId" was null or undefined when calling queueNotificationTest().'
-            );
-        }
-
-        if (requestParameters['queueNotificationTestRequest'] == null) {
-            throw new runtime.RequiredError(
-                'queueNotificationTestRequest',
-                'Required parameter "queueNotificationTestRequest" was null or undefined when calling queueNotificationTest().'
             );
         }
 
@@ -4131,13 +4103,6 @@ export class IntegrationsApi extends runtime.BaseAPI implements IntegrationsApiI
             );
         }
 
-        if (requestParameters['runSheetWorkflowRequest'] == null) {
-            throw new runtime.RequiredError(
-                'runSheetWorkflowRequest',
-                'Required parameter "runSheetWorkflowRequest" was null or undefined when calling runSheetWorkflow().'
-            );
-        }
-
         const queryParameters: any = {};
 
         const headerParameters: runtime.HTTPHeaders = {};
@@ -4254,13 +4219,6 @@ export class IntegrationsApi extends runtime.BaseAPI implements IntegrationsApiI
             );
         }
 
-        if (requestParameters['startAttioOAuthRequest'] == null) {
-            throw new runtime.RequiredError(
-                'startAttioOAuthRequest',
-                'Required parameter "startAttioOAuthRequest" was null or undefined when calling startAttioOAuth().'
-            );
-        }
-
         const queryParameters: any = {};
 
         const headerParameters: runtime.HTTPHeaders = {};
@@ -4312,13 +4270,6 @@ export class IntegrationsApi extends runtime.BaseAPI implements IntegrationsApiI
             throw new runtime.RequiredError(
                 'teamId',
                 'Required parameter "teamId" was null or undefined when calling startGoogleSheetsOAuth().'
-            );
-        }
-
-        if (requestParameters['startGoogleSheetsOAuthRequest'] == null) {
-            throw new runtime.RequiredError(
-                'startGoogleSheetsOAuthRequest',
-                'Required parameter "startGoogleSheetsOAuthRequest" was null or undefined when calling startGoogleSheetsOAuth().'
             );
         }
 
@@ -4380,13 +4331,6 @@ export class IntegrationsApi extends runtime.BaseAPI implements IntegrationsApiI
             throw new runtime.RequiredError(
                 'provider',
                 'Required parameter "provider" was null or undefined when calling startIntegrationOAuth().'
-            );
-        }
-
-        if (requestParameters['startIntegrationOAuthRequest'] == null) {
-            throw new runtime.RequiredError(
-                'startIntegrationOAuthRequest',
-                'Required parameter "startIntegrationOAuthRequest" was null or undefined when calling startIntegrationOAuth().'
             );
         }
 
