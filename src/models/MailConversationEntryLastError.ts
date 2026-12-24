@@ -57,6 +57,13 @@ export interface MailConversationEntryLastError {
      * 
      */
     retryAfterMs?: number;
+    /**
+     * `sender`: the sending account (sign-in, permission, provider rate limit)
+     * or our own lookup of it failed, nothing about this message or its
+     * recipient. The engine keeps the message waiting and never spends one of
+     * its attempts on it. Not stored with the message.
+     */
+    scope?: MailConversationEntryLastErrorScopeEnum;
 }
 
 
@@ -67,6 +74,14 @@ export const MailConversationEntryLastErrorOutcomeEnum = {
     UnknownOutcome: 'unknown_outcome',
 } as const;
 export type MailConversationEntryLastErrorOutcomeEnum = typeof MailConversationEntryLastErrorOutcomeEnum[keyof typeof MailConversationEntryLastErrorOutcomeEnum];
+
+/**
+ * @export
+ */
+export const MailConversationEntryLastErrorScopeEnum = {
+    Sender: 'sender',
+} as const;
+export type MailConversationEntryLastErrorScopeEnum = typeof MailConversationEntryLastErrorScopeEnum[keyof typeof MailConversationEntryLastErrorScopeEnum];
 
 
 /**
@@ -95,6 +110,7 @@ export function MailConversationEntryLastErrorFromJSONTyped(json: any, ignoreDis
         'message': json['message'],
         'outcome': json['outcome'],
         'retryAfterMs': json['retryAfterMs'] == null ? undefined : json['retryAfterMs'],
+        'scope': json['scope'] == null ? undefined : json['scope'],
     };
 }
 
@@ -113,6 +129,7 @@ export function MailConversationEntryLastErrorToJSONTyped(value?: MailConversati
         'message': value['message'],
         'outcome': value['outcome'],
         'retryAfterMs': value['retryAfterMs'],
+        'scope': value['scope'],
     };
 }
 

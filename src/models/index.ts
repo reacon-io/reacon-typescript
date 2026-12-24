@@ -258,6 +258,8 @@ export * from './MailGetTrackingDomainResponse200Domain.js';
 export * from './MailGetWebhooksResponse200.js';
 export * from './MailGetWebhooksResponse200SubscriptionsInner.js';
 export * from './MailImapCursor.js';
+export * from './MailImapSkippedMessages.js';
+export * from './MailImapSkippedMessagesRecentInner.js';
 export * from './MailInboxMessageRecord.js';
 export * from './MailMailAddress.js';
 export * from './MailMailAttachmentReference.js';

@@ -276,6 +276,8 @@ src/models/MailGetTrackingDomainResponse200Domain.ts
 src/models/MailGetWebhooksResponse200.ts
 src/models/MailGetWebhooksResponse200SubscriptionsInner.ts
 src/models/MailImapCursor.ts
+src/models/MailImapSkippedMessages.ts
+src/models/MailImapSkippedMessagesRecentInner.ts
 src/models/MailInboxMessageRecord.ts
 src/models/MailMailAddress.ts
 src/models/MailMailAttachmentReference.ts

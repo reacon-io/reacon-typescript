@@ -35,6 +35,13 @@ export interface MailConversationEntryLastErrorAnyOf {
      * 
      */
     retryAfterMs?: number;
+    /**
+     * `sender`: the sending account (sign-in, permission, provider rate limit)
+     * or our own lookup of it failed, nothing about this message or its
+     * recipient. The engine keeps the message waiting and never spends one of
+     * its attempts on it. Not stored with the message.
+     */
+    scope?: MailConversationEntryLastErrorAnyOfScopeEnum;
 }
 
 
@@ -45,6 +52,14 @@ export const MailConversationEntryLastErrorAnyOfOutcomeEnum = {
     TemporaryFailure: 'temporary_failure',
 } as const;
 export type MailConversationEntryLastErrorAnyOfOutcomeEnum = typeof MailConversationEntryLastErrorAnyOfOutcomeEnum[keyof typeof MailConversationEntryLastErrorAnyOfOutcomeEnum];
+
+/**
+ * @export
+ */
+export const MailConversationEntryLastErrorAnyOfScopeEnum = {
+    Sender: 'sender',
+} as const;
+export type MailConversationEntryLastErrorAnyOfScopeEnum = typeof MailConversationEntryLastErrorAnyOfScopeEnum[keyof typeof MailConversationEntryLastErrorAnyOfScopeEnum];
 
 
 /**
@@ -73,6 +88,7 @@ export function MailConversationEntryLastErrorAnyOfFromJSONTyped(json: any, igno
         'message': json['message'],
         'outcome': json['outcome'],
         'retryAfterMs': json['retryAfterMs'] == null ? undefined : json['retryAfterMs'],
+        'scope': json['scope'] == null ? undefined : json['scope'],
     };
 }
 
@@ -91,6 +107,7 @@ export function MailConversationEntryLastErrorAnyOfToJSONTyped(value?: MailConve
         'message': value['message'],
         'outcome': value['outcome'],
         'retryAfterMs': value['retryAfterMs'],
+        'scope': value['scope'],
     };
 }
 
