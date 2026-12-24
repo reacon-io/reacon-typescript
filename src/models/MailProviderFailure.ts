@@ -57,6 +57,13 @@ export interface MailProviderFailure {
      * 
      */
     retryAfterMs?: number;
+    /**
+     * `sender`: the sending account (sign-in, permission, provider rate limit)
+     * or our own lookup of it failed, nothing about this message or its
+     * recipient. The engine keeps the message waiting and never spends one of
+     * its attempts on it. Not stored with the message.
+     */
+    scope?: MailProviderFailureScopeEnum;
 }
 
 
@@ -67,6 +74,14 @@ export const MailProviderFailureOutcomeEnum = {
     UnknownOutcome: 'unknown_outcome',
 } as const;
 export type MailProviderFailureOutcomeEnum = typeof MailProviderFailureOutcomeEnum[keyof typeof MailProviderFailureOutcomeEnum];
+
+/**
+ * @export
+ */
+export const MailProviderFailureScopeEnum = {
+    Sender: 'sender',
+} as const;
+export type MailProviderFailureScopeEnum = typeof MailProviderFailureScopeEnum[keyof typeof MailProviderFailureScopeEnum];
 
 
 /**
@@ -95,6 +110,7 @@ export function MailProviderFailureFromJSONTyped(json: any, ignoreDiscriminator:
         'message': json['message'],
         'outcome': json['outcome'],
         'retryAfterMs': json['retryAfterMs'] == null ? undefined : json['retryAfterMs'],
+        'scope': json['scope'] == null ? undefined : json['scope'],
     };
 }
 
@@ -113,6 +129,7 @@ export function MailProviderFailureToJSONTyped(value?: MailProviderFailure | nul
         'message': value['message'],
         'outcome': value['outcome'],
         'retryAfterMs': value['retryAfterMs'],
+        'scope': value['scope'],
     };
 }
 

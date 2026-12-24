@@ -13,6 +13,14 @@
  */
 
 import { mapValues } from '../runtime.js';
+import type { MailImapSkippedMessages } from './MailImapSkippedMessages.js';
+import {
+    MailImapSkippedMessagesFromJSON,
+    MailImapSkippedMessagesFromJSONTyped,
+    MailImapSkippedMessagesToJSON,
+    MailImapSkippedMessagesToJSONTyped,
+} from './MailImapSkippedMessages.js';
+
 /**
  * 
  * @export
@@ -27,6 +35,10 @@ export interface MailImapCursor {
      * 
      */
     mailboxPath: string;
+    /**
+     * 
+     */
+    skipped?: MailImapSkippedMessages;
     /**
      * 
      */
@@ -55,6 +67,7 @@ export function MailImapCursorFromJSONTyped(json: any, ignoreDiscriminator: bool
         
         'lastUid': json['lastUid'],
         'mailboxPath': json['mailboxPath'],
+        'skipped': json['skipped'] == null ? undefined : MailImapSkippedMessagesFromJSON(json['skipped']),
         'uidValidity': json['uidValidity'],
     };
 }
@@ -72,6 +85,7 @@ export function MailImapCursorToJSONTyped(value?: MailImapCursor | null, ignoreD
         
         'lastUid': value['lastUid'],
         'mailboxPath': value['mailboxPath'],
+        'skipped': MailImapSkippedMessagesToJSON(value['skipped']),
         'uidValidity': value['uidValidity'],
     };
 }
