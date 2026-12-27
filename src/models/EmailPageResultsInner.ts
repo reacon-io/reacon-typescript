@@ -13,20 +13,16 @@
  */
 
 import { mapValues } from '../runtime.js';
-import type { EmailPageResultsInnerSourcesInner } from './EmailPageResultsInnerSourcesInner.js';
-import {
-    EmailPageResultsInnerSourcesInnerFromJSON,
-    EmailPageResultsInnerSourcesInnerFromJSONTyped,
-    EmailPageResultsInnerSourcesInnerToJSON,
-    EmailPageResultsInnerSourcesInnerToJSONTyped,
-} from './EmailPageResultsInnerSourcesInner.js';
-
 /**
  * 
  * @export
  * @interface EmailPageResultsInner
  */
 export interface EmailPageResultsInner {
+    /**
+     * 
+     */
+    activeSources?: number | null;
     /**
      * 
      */
@@ -84,14 +80,6 @@ export interface EmailPageResultsInner {
      */
     score: number;
     /**
-     * 
-     */
-    sources?: Array<EmailPageResultsInnerSourcesInner>;
-    /**
-     * 
-     */
-    sourcesNextCursor?: string | null;
-    /**
      * Known values: VALID, CATCHALL, UNKNOWN, INVALID. Clients preserve future values.
      */
     status: string;
@@ -127,6 +115,7 @@ export function EmailPageResultsInnerFromJSONTyped(json: any, ignoreDiscriminato
     }
     return {
         
+        'activeSources': json['active_sources'] === undefined ? undefined : json['active_sources'] === null ? null : json['active_sources'],
         'category': json['category'] === undefined ? undefined : json['category'] === null ? null : json['category'],
         'createdAt': json['created_at'],
         'domain': json['domain'],
@@ -141,8 +130,6 @@ export function EmailPageResultsInnerFromJSONTyped(json: any, ignoreDiscriminato
         'position': json['position'] === undefined ? undefined : json['position'] === null ? null : json['position'],
         'revealed': json['revealed'],
         'score': json['score'],
-        'sources': json['sources'] == null ? undefined : ((json['sources'] as Array<any>).map(EmailPageResultsInnerSourcesInnerFromJSON)),
-        'sourcesNextCursor': json['sourcesNextCursor'] === undefined ? undefined : json['sourcesNextCursor'] === null ? null : json['sourcesNextCursor'],
         'status': json['status'],
         'updatedAt': json['updated_at'],
     };
@@ -159,6 +146,7 @@ export function EmailPageResultsInnerToJSONTyped(value?: EmailPageResultsInner |
 
     return {
         
+        'active_sources': value['activeSources'],
         'category': value['category'],
         'created_at': value['createdAt'],
         'domain': value['domain'],
@@ -173,8 +161,6 @@ export function EmailPageResultsInnerToJSONTyped(value?: EmailPageResultsInner |
         'position': value['position'],
         'revealed': value['revealed'],
         'score': value['score'],
-        'sources': value['sources'] == null ? undefined : ((value['sources'] as Array<any>).map(EmailPageResultsInnerSourcesInnerToJSON)),
-        'sourcesNextCursor': value['sourcesNextCursor'],
         'status': value['status'],
         'updated_at': value['updatedAt'],
     };

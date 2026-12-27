@@ -16,9 +16,9 @@ import { mapValues } from '../runtime.js';
 /**
  * 
  * @export
- * @interface EmailPageResultsInnerSourcesInner
+ * @interface EmailRevealResponseMentionsInner
  */
-export interface EmailPageResultsInnerSourcesInner {
+export interface EmailRevealResponseMentionsInner {
     /**
      * 
      */
@@ -46,9 +46,9 @@ export interface EmailPageResultsInnerSourcesInner {
 }
 
 /**
- * Check if a given object implements the EmailPageResultsInnerSourcesInner interface.
+ * Check if a given object implements the EmailRevealResponseMentionsInner interface.
  */
-export function instanceOfEmailPageResultsInnerSourcesInner(value: object): value is EmailPageResultsInnerSourcesInner {
+export function instanceOfEmailRevealResponseMentionsInner(value: object): value is EmailRevealResponseMentionsInner {
     if (!('domain' in value) || value['domain'] === undefined) return false;
     if (!('email' in value) || value['email'] === undefined) return false;
     if ((!('firstSeen' in (value as Record<string, any>)) && !('first_seen' in (value as Record<string, any>))) || ((value as Record<string, any>)['firstSeen'] === undefined && (value as Record<string, any>)['first_seen'] === undefined)) return false;
@@ -58,11 +58,11 @@ export function instanceOfEmailPageResultsInnerSourcesInner(value: object): valu
     return true;
 }
 
-export function EmailPageResultsInnerSourcesInnerFromJSON(json: any): EmailPageResultsInnerSourcesInner {
-    return EmailPageResultsInnerSourcesInnerFromJSONTyped(json, false);
+export function EmailRevealResponseMentionsInnerFromJSON(json: any): EmailRevealResponseMentionsInner {
+    return EmailRevealResponseMentionsInnerFromJSONTyped(json, false);
 }
 
-export function EmailPageResultsInnerSourcesInnerFromJSONTyped(json: any, ignoreDiscriminator: boolean): EmailPageResultsInnerSourcesInner {
+export function EmailRevealResponseMentionsInnerFromJSONTyped(json: any, ignoreDiscriminator: boolean): EmailRevealResponseMentionsInner {
     if (json == null) {
         return json;
     }
@@ -77,11 +77,11 @@ export function EmailPageResultsInnerSourcesInnerFromJSONTyped(json: any, ignore
     };
 }
 
-export function EmailPageResultsInnerSourcesInnerToJSON(json: any): EmailPageResultsInnerSourcesInner {
-    return EmailPageResultsInnerSourcesInnerToJSONTyped(json, false);
+export function EmailRevealResponseMentionsInnerToJSON(json: any): EmailRevealResponseMentionsInner {
+    return EmailRevealResponseMentionsInnerToJSONTyped(json, false);
 }
 
-export function EmailPageResultsInnerSourcesInnerToJSONTyped(value?: EmailPageResultsInnerSourcesInner | null, ignoreDiscriminator: boolean = false): any {
+export function EmailRevealResponseMentionsInnerToJSONTyped(value?: EmailRevealResponseMentionsInner | null, ignoreDiscriminator: boolean = false): any {
     if (value == null) {
         return value;
     }

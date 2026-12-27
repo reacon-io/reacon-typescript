@@ -29,6 +29,10 @@ export interface GetEmailInsightsRequest {
      * 
      */
     email: string;
+    /**
+     * The number of credits your page shows for this search. Required with a read token: any other number, or none, is answered with 409 and nothing is charged. Ignored with an API key.
+     */
+    price?: number;
 }
 
 /**
@@ -41,15 +45,17 @@ export interface InsightsApiInterface {
     /**
      * Creates request options for getEmailInsights without sending the request
      * @param {string} email 
+     * @param {number} [price] The number of credits your page shows for this search. Required with a read token: any other number, or none, is answered with 409 and nothing is charged. Ignored with an API key.
      * @throws {RequiredError}
      * @memberof InsightsApiInterface
      */
     getEmailInsightsRequestOpts(requestParameters: GetEmailInsightsRequest): Promise<runtime.RequestOpts>;
 
     /**
-     * Costs 1 credit, the price of a reveal: once per team, email and calendar month (UTC), and nothing when your team already revealed or opened the email this month. It works for any address, known to us or not. A search that fails as a whole costs nothing. Without credits the answer is 402; if they run out while a stream runs, it ends with an error event. Extracts page mentions and platform findings. JSON returns the aggregate. Accept: text/event-stream selects events discriminated by kind; final carries response and error is terminal. mention_error is an item failure and does not terminate the stream. This executes extraction work despite using GET; do not retry or reconnect automatically. Stream disconnection does not imply that backend work has been cancelled.
-     * @summary Extract insights associated with an email
+     * Costs 10 credits, once per team, email and calendar month (UTC): opening the same email again this month is free. It includes the reveal of the email; an earlier reveal does not lower the price. Nothing is charged when nothing is found: the credits are kept only when the answer has at least one mention or platform. It works for any address, known to us or not. An answer with a mention or a platform also gives your team the sources of that email (listEmailMentions) for the rest of the month, and for at least 24 hours. With fewer than 10 credits left, or over a member credit limit, the answer is 402, before the search starts. If the search fails, the answer is 503 or an error event and the credits are given back; in the rare case that they cannot be, the message says that opening the email again is free. Each mention is a page that showed the email: lastSeen is the last time we saw it there (UTC), emailMoved is true when the last check of the page no longer found it, and excerpt holds the lines around the email as plain text. excerpt comes from our stored copy of the page, never from a new visit, hides other email addresses, and is absent when no copy is stored. error is a fixed sentence, set when the stored copy could not be read just now. insight is optional and currently not produced. JSON returns the aggregate. Accept: text/event-stream selects events discriminated by kind; final carries response and error is terminal. mention_error is an item failure and does not terminate the stream. This executes work despite using GET; do not retry or reconnect automatically. Stream disconnection does not imply that backend work has been cancelled.
+     * @summary Find the pages and platforms that show an email
      * @param {string} email 
+     * @param {number} [price] The number of credits your page shows for this search. Required with a read token: any other number, or none, is answered with 409 and nothing is charged. Ignored with an API key.
      * @param {*} [options] Override http request option.
      * @throws {RequiredError}
      * @memberof InsightsApiInterface
@@ -57,8 +63,8 @@ export interface InsightsApiInterface {
     getEmailInsightsRaw(requestParameters: GetEmailInsightsRequest, initOverrides?: runtime.RequestOptions | runtime.InitOverrideFunction): Promise<runtime.ApiResponse<InsightsResponse>>;
 
     /**
-     * Costs 1 credit, the price of a reveal: once per team, email and calendar month (UTC), and nothing when your team already revealed or opened the email this month. It works for any address, known to us or not. A search that fails as a whole costs nothing. Without credits the answer is 402; if they run out while a stream runs, it ends with an error event. Extracts page mentions and platform findings. JSON returns the aggregate. Accept: text/event-stream selects events discriminated by kind; final carries response and error is terminal. mention_error is an item failure and does not terminate the stream. This executes extraction work despite using GET; do not retry or reconnect automatically. Stream disconnection does not imply that backend work has been cancelled.
-     * Extract insights associated with an email
+     * Costs 10 credits, once per team, email and calendar month (UTC): opening the same email again this month is free. It includes the reveal of the email; an earlier reveal does not lower the price. Nothing is charged when nothing is found: the credits are kept only when the answer has at least one mention or platform. It works for any address, known to us or not. An answer with a mention or a platform also gives your team the sources of that email (listEmailMentions) for the rest of the month, and for at least 24 hours. With fewer than 10 credits left, or over a member credit limit, the answer is 402, before the search starts. If the search fails, the answer is 503 or an error event and the credits are given back; in the rare case that they cannot be, the message says that opening the email again is free. Each mention is a page that showed the email: lastSeen is the last time we saw it there (UTC), emailMoved is true when the last check of the page no longer found it, and excerpt holds the lines around the email as plain text. excerpt comes from our stored copy of the page, never from a new visit, hides other email addresses, and is absent when no copy is stored. error is a fixed sentence, set when the stored copy could not be read just now. insight is optional and currently not produced. JSON returns the aggregate. Accept: text/event-stream selects events discriminated by kind; final carries response and error is terminal. mention_error is an item failure and does not terminate the stream. This executes work despite using GET; do not retry or reconnect automatically. Stream disconnection does not imply that backend work has been cancelled.
+     * Find the pages and platforms that show an email
      */
     getEmailInsights(requestParameters: GetEmailInsightsRequest, initOverrides?: runtime.RequestOptions | runtime.InitOverrideFunction): Promise<InsightsResponse>;
 
@@ -82,6 +88,10 @@ export class InsightsApi extends runtime.BaseAPI implements InsightsApiInterface
 
         const queryParameters: any = {};
 
+        if (requestParameters['price'] != null) {
+            queryParameters['price'] = requestParameters['price'];
+        }
+
         const headerParameters: runtime.HTTPHeaders = {};
 
         if (this.configuration && this.configuration.apiKey) {
@@ -101,8 +111,8 @@ export class InsightsApi extends runtime.BaseAPI implements InsightsApiInterface
     }
 
     /**
-     * Costs 1 credit, the price of a reveal: once per team, email and calendar month (UTC), and nothing when your team already revealed or opened the email this month. It works for any address, known to us or not. A search that fails as a whole costs nothing. Without credits the answer is 402; if they run out while a stream runs, it ends with an error event. Extracts page mentions and platform findings. JSON returns the aggregate. Accept: text/event-stream selects events discriminated by kind; final carries response and error is terminal. mention_error is an item failure and does not terminate the stream. This executes extraction work despite using GET; do not retry or reconnect automatically. Stream disconnection does not imply that backend work has been cancelled.
-     * Extract insights associated with an email
+     * Costs 10 credits, once per team, email and calendar month (UTC): opening the same email again this month is free. It includes the reveal of the email; an earlier reveal does not lower the price. Nothing is charged when nothing is found: the credits are kept only when the answer has at least one mention or platform. It works for any address, known to us or not. An answer with a mention or a platform also gives your team the sources of that email (listEmailMentions) for the rest of the month, and for at least 24 hours. With fewer than 10 credits left, or over a member credit limit, the answer is 402, before the search starts. If the search fails, the answer is 503 or an error event and the credits are given back; in the rare case that they cannot be, the message says that opening the email again is free. Each mention is a page that showed the email: lastSeen is the last time we saw it there (UTC), emailMoved is true when the last check of the page no longer found it, and excerpt holds the lines around the email as plain text. excerpt comes from our stored copy of the page, never from a new visit, hides other email addresses, and is absent when no copy is stored. error is a fixed sentence, set when the stored copy could not be read just now. insight is optional and currently not produced. JSON returns the aggregate. Accept: text/event-stream selects events discriminated by kind; final carries response and error is terminal. mention_error is an item failure and does not terminate the stream. This executes work despite using GET; do not retry or reconnect automatically. Stream disconnection does not imply that backend work has been cancelled.
+     * Find the pages and platforms that show an email
      */
     async getEmailInsightsRaw(requestParameters: GetEmailInsightsRequest, initOverrides?: runtime.RequestOptions | runtime.InitOverrideFunction): Promise<runtime.ApiResponse<InsightsResponse>> {
         const requestOptions = await this.getEmailInsightsRequestOpts(requestParameters);
@@ -112,8 +122,8 @@ export class InsightsApi extends runtime.BaseAPI implements InsightsApiInterface
     }
 
     /**
-     * Costs 1 credit, the price of a reveal: once per team, email and calendar month (UTC), and nothing when your team already revealed or opened the email this month. It works for any address, known to us or not. A search that fails as a whole costs nothing. Without credits the answer is 402; if they run out while a stream runs, it ends with an error event. Extracts page mentions and platform findings. JSON returns the aggregate. Accept: text/event-stream selects events discriminated by kind; final carries response and error is terminal. mention_error is an item failure and does not terminate the stream. This executes extraction work despite using GET; do not retry or reconnect automatically. Stream disconnection does not imply that backend work has been cancelled.
-     * Extract insights associated with an email
+     * Costs 10 credits, once per team, email and calendar month (UTC): opening the same email again this month is free. It includes the reveal of the email; an earlier reveal does not lower the price. Nothing is charged when nothing is found: the credits are kept only when the answer has at least one mention or platform. It works for any address, known to us or not. An answer with a mention or a platform also gives your team the sources of that email (listEmailMentions) for the rest of the month, and for at least 24 hours. With fewer than 10 credits left, or over a member credit limit, the answer is 402, before the search starts. If the search fails, the answer is 503 or an error event and the credits are given back; in the rare case that they cannot be, the message says that opening the email again is free. Each mention is a page that showed the email: lastSeen is the last time we saw it there (UTC), emailMoved is true when the last check of the page no longer found it, and excerpt holds the lines around the email as plain text. excerpt comes from our stored copy of the page, never from a new visit, hides other email addresses, and is absent when no copy is stored. error is a fixed sentence, set when the stored copy could not be read just now. insight is optional and currently not produced. JSON returns the aggregate. Accept: text/event-stream selects events discriminated by kind; final carries response and error is terminal. mention_error is an item failure and does not terminate the stream. This executes work despite using GET; do not retry or reconnect automatically. Stream disconnection does not imply that backend work has been cancelled.
+     * Find the pages and platforms that show an email
      */
     async getEmailInsights(requestParameters: GetEmailInsightsRequest, initOverrides?: runtime.RequestOptions | runtime.InitOverrideFunction): Promise<InsightsResponse> {
         const response = await this.getEmailInsightsRaw(requestParameters, initOverrides);

@@ -43,6 +43,10 @@ export interface InsightMention {
     /**
      * 
      */
+    excerpt?: string;
+    /**
+     * 
+     */
     firstSeen: string;
     /**
      * 
@@ -89,6 +93,7 @@ export function InsightMentionFromJSONTyped(json: any, ignoreDiscriminator: bool
         'domain': json['domain'],
         'emailMoved': json['emailMoved'],
         'error': json['error'] == null ? undefined : json['error'],
+        'excerpt': json['excerpt'] == null ? undefined : json['excerpt'],
         'firstSeen': json['firstSeen'],
         'insight': json['insight'] == null ? undefined : PersonInsightFromJSON(json['insight']),
         'lastSeen': json['lastSeen'],
@@ -112,6 +117,7 @@ export function InsightMentionToJSONTyped(value?: InsightMention | null, ignoreD
         'domain': value['domain'],
         'emailMoved': value['emailMoved'],
         'error': value['error'],
+        'excerpt': value['excerpt'],
         'firstSeen': value['firstSeen'],
         'insight': PersonInsightToJSON(value['insight']),
         'lastSeen': value['lastSeen'],
