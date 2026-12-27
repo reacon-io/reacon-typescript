@@ -22,6 +22,10 @@ export interface EmailRevealResponseProfile {
     /**
      * 
      */
+    activeSources?: number | null;
+    /**
+     * 
+     */
     category?: string | null;
     /**
      * 
@@ -105,6 +109,7 @@ export function EmailRevealResponseProfileFromJSONTyped(json: any, ignoreDiscrim
     }
     return {
         
+        'activeSources': json['active_sources'] === undefined ? undefined : json['active_sources'] === null ? null : json['active_sources'],
         'category': json['category'] === undefined ? undefined : json['category'] === null ? null : json['category'],
         'createdAt': json['created_at'] == null ? undefined : json['created_at'],
         'domain': json['domain'],
@@ -134,6 +139,7 @@ export function EmailRevealResponseProfileToJSONTyped(value?: EmailRevealRespons
 
     return {
         
+        'active_sources': value['activeSources'],
         'category': value['category'],
         'created_at': value['createdAt'],
         'domain': value['domain'],

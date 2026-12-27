@@ -91,8 +91,8 @@ src/models/EmailNotFoundError.ts
 src/models/EmailNotFoundErrorError.ts
 src/models/EmailPage.ts
 src/models/EmailPageResultsInner.ts
-src/models/EmailPageResultsInnerSourcesInner.ts
 src/models/EmailRevealResponse.ts
+src/models/EmailRevealResponseMentionsInner.ts
 src/models/EmailRevealResponseProfile.ts
 src/models/ExcelWorkbookInspectionResponse.ts
 src/models/ExcelWorkbookInspectionResponseInspection.ts
@@ -135,6 +135,7 @@ src/models/InsightRole.ts
 src/models/InsightSocialProfile.ts
 src/models/InsightSource.ts
 src/models/InsightStartedEvent.ts
+src/models/InsightsRequiredError.ts
 src/models/InsightsResponse.ts
 src/models/InspectCodaTableRequest.ts
 src/models/InspectExcelWorkbookRequest.ts

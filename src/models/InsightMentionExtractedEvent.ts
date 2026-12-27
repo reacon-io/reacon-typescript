@@ -35,11 +35,23 @@ export interface InsightMentionExtractedEvent {
     /**
      * 
      */
+    excerpt?: string;
+    /**
+     * 
+     */
+    firstSeen: string;
+    /**
+     * 
+     */
     index: number;
     /**
      * Known values: mention_extracted. Clients preserve future values.
      */
     kind: string;
+    /**
+     * 
+     */
+    lastSeen: string;
     /**
      * 
      */
@@ -61,8 +73,10 @@ export function instanceOfInsightMentionExtractedEvent(value: object): value is 
     if (!('domain' in value) || value['domain'] === undefined) return false;
     if (!('email' in value) || value['email'] === undefined) return false;
     if (!('emailMoved' in value) || value['emailMoved'] === undefined) return false;
+    if (!('firstSeen' in value) || value['firstSeen'] === undefined) return false;
     if (!('index' in value) || value['index'] === undefined) return false;
     if (!('kind' in value) || value['kind'] === undefined) return false;
+    if (!('lastSeen' in value) || value['lastSeen'] === undefined) return false;
     if (!('sourceType' in value) || value['sourceType'] === undefined) return false;
     if (!('sourceUrl' in value) || value['sourceUrl'] === undefined) return false;
     if (!('total' in value) || value['total'] === undefined) return false;
@@ -83,8 +97,11 @@ export function InsightMentionExtractedEventFromJSONTyped(json: any, ignoreDiscr
         'domain': json['domain'],
         'email': json['email'],
         'emailMoved': json['emailMoved'],
+        'excerpt': json['excerpt'] == null ? undefined : json['excerpt'],
+        'firstSeen': json['firstSeen'],
         'index': json['index'],
         'kind': json['kind'],
+        'lastSeen': json['lastSeen'],
         'sourceType': json['sourceType'],
         'sourceUrl': json['sourceUrl'],
         'total': json['total'],
@@ -106,8 +123,11 @@ export function InsightMentionExtractedEventToJSONTyped(value?: InsightMentionEx
         'domain': value['domain'],
         'email': value['email'],
         'emailMoved': value['emailMoved'],
+        'excerpt': value['excerpt'],
+        'firstSeen': value['firstSeen'],
         'index': value['index'],
         'kind': value['kind'],
+        'lastSeen': value['lastSeen'],
         'sourceType': value['sourceType'],
         'sourceUrl': value['sourceUrl'],
         'total': value['total'],

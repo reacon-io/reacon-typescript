@@ -94,8 +94,8 @@ test('API credit rejection ends iteration with no retry and an inspectable error
 test('email iteration requires explicit free-only mode or paid-request acknowledgement', async () => {
   const { client, calls } = fixture([page([])]);
   await assert.rejects(collect(client.emails.items({ domain: 'example.invalid' })), TypeError); assert.equal(calls.length, 0);
-  await collect(client.emails.items({ domain: 'example.invalid', onlyIfFree: 'true', sourcesLimit: 3 }));
-  assert.equal(calls[0].url.searchParams.get('onlyIfFree'), 'true'); assert.equal(calls[0].url.searchParams.get('sourcesLimit'), '3');
+  await collect(client.emails.items({ domain: 'example.invalid', onlyIfFree: 'true' }));
+  assert.equal(calls[0].url.searchParams.get('onlyIfFree'), 'true');
 });
 test('email header cursor precedence advances without stale case-insensitive headers', async () => {
   const { client, calls } = fixture([page([], 'second'), page([])], { headers: { 'x-reacon-cursor': 'configured', 'x-reacon-limit': '3' } });
