@@ -13,13 +13,13 @@
  */
 
 import { mapValues } from '../runtime.js';
-import type { EmailRevealResponseMentionsInner } from './EmailRevealResponseMentionsInner.js';
+import type { EmailPageResultsInnerSourcesInner } from './EmailPageResultsInnerSourcesInner.js';
 import {
-    EmailRevealResponseMentionsInnerFromJSON,
-    EmailRevealResponseMentionsInnerFromJSONTyped,
-    EmailRevealResponseMentionsInnerToJSON,
-    EmailRevealResponseMentionsInnerToJSONTyped,
-} from './EmailRevealResponseMentionsInner.js';
+    EmailPageResultsInnerSourcesInnerFromJSON,
+    EmailPageResultsInnerSourcesInnerFromJSONTyped,
+    EmailPageResultsInnerSourcesInnerToJSON,
+    EmailPageResultsInnerSourcesInnerToJSONTyped,
+} from './EmailPageResultsInnerSourcesInner.js';
 import type { EmailRevealResponseProfile } from './EmailRevealResponseProfile.js';
 import {
     EmailRevealResponseProfileFromJSON,
@@ -35,10 +35,10 @@ import {
  */
 export interface EmailRevealResponse {
     /**
-     * No longer returned, removed in the next release. Use listEmailMentions.
+     * Always an empty list. Use listEmailMentions for the sources.
      * @deprecated
      */
-    mentions?: Array<EmailRevealResponseMentionsInner>;
+    mentions: Array<EmailPageResultsInnerSourcesInner>;
     /**
      * 
      */
@@ -49,6 +49,7 @@ export interface EmailRevealResponse {
  * Check if a given object implements the EmailRevealResponse interface.
  */
 export function instanceOfEmailRevealResponse(value: object): value is EmailRevealResponse {
+    if (!('mentions' in value) || value['mentions'] === undefined) return false;
     if (!('profile' in value) || value['profile'] === undefined) return false;
     return true;
 }
@@ -63,7 +64,7 @@ export function EmailRevealResponseFromJSONTyped(json: any, ignoreDiscriminator:
     }
     return {
         
-        'mentions': json['mentions'] == null ? undefined : ((json['mentions'] as Array<any>).map(EmailRevealResponseMentionsInnerFromJSON)),
+        'mentions': ((json['mentions'] as Array<any>).map(EmailPageResultsInnerSourcesInnerFromJSON)),
         'profile': EmailRevealResponseProfileFromJSON(json['profile']),
     };
 }
@@ -79,7 +80,7 @@ export function EmailRevealResponseToJSONTyped(value?: EmailRevealResponse | nul
 
     return {
         
-        'mentions': value['mentions'] == null ? undefined : ((value['mentions'] as Array<any>).map(EmailRevealResponseMentionsInnerToJSON)),
+        'mentions': ((value['mentions'] as Array<any>).map(EmailPageResultsInnerSourcesInnerToJSON)),
         'profile': EmailRevealResponseProfileToJSON(value['profile']),
     };
 }

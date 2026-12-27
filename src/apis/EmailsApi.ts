@@ -43,11 +43,6 @@ import {
     EmailRevealResponseFromJSON,
     EmailRevealResponseToJSON,
 } from '../models/EmailRevealResponse.js';
-import {
-    type InsightsRequiredError,
-    InsightsRequiredErrorFromJSON,
-    InsightsRequiredErrorToJSON,
-} from '../models/InsightsRequiredError.js';
 
 export interface DeleteEmailRequest {
     /**
@@ -97,6 +92,10 @@ export interface ListEmailsRequest {
      */
     cursor?: string;
     /**
+     * Accepted and ignored: this list no longer carries sources.
+     */
+    sourcesLimit?: number;
+    /**
      * 
      */
     onlyIfFree?: ListEmailsOnlyIfFreeEnum;
@@ -116,10 +115,14 @@ export interface RevealEmailRequest {
      */
     email: string;
     /**
-     * Ignored, removed in the next release.
-     * @deprecated
+     * Accepted and ignored: a reveal no longer carries sources.
      */
     limit?: number;
+    /**
+     * Accepted and ignored: a reveal no longer carries sources.
+     * @deprecated
+     */
+    xReaconLimit?: number;
 }
 
 export interface RevealEmailByIdRequest {
@@ -128,10 +131,14 @@ export interface RevealEmailByIdRequest {
      */
     id: string;
     /**
-     * Ignored, removed in the next release.
-     * @deprecated
+     * Accepted and ignored: a reveal no longer carries sources.
      */
     limit?: number;
+    /**
+     * Accepted and ignored: a reveal no longer carries sources.
+     * @deprecated
+     */
+    xReaconLimit?: number;
 }
 
 /**
@@ -178,7 +185,7 @@ export interface EmailsApiInterface {
     listEmailMentionsRequestOpts(requestParameters: ListEmailMentionsRequest): Promise<runtime.RequestOpts>;
 
     /**
-     * Returns a cursor page of source mentions, for an email your team has opened in Web insights this month (GET /v1/insights/{email}). For any other email, known or not, the answer is 403 with code INSIGHTS_REQUIRED. A page holds at most 50 sources. X-Reacon-Cursor and X-Reacon-Limit override query values. A full page can carry a cursor even if the next page is empty; continue until nextCursor is null.
+     * Returns a cursor page of source mentions, for an email your team has opened in Web insights this month (GET /v1/insights/{email}). For any other email, known or not, the answer is 403 with code INSIGHTS_REQUIRED and insightsUrl, the page that opens it. A page holds at most 50 sources: a higher limit is accepted and answered with 50, so follow nextCursor to read them all. X-Reacon-Cursor and X-Reacon-Limit override query values. A full page can carry a cursor even if the next page is empty; continue until nextCursor is null.
      * @summary List sources mentioning an email
      * @param {string} email 
      * @param {number} [limit] 
@@ -192,7 +199,7 @@ export interface EmailsApiInterface {
     listEmailMentionsRaw(requestParameters: ListEmailMentionsRequest, initOverrides?: runtime.RequestOptions | runtime.InitOverrideFunction): Promise<runtime.ApiResponse<EmailMentionsPage>>;
 
     /**
-     * Returns a cursor page of source mentions, for an email your team has opened in Web insights this month (GET /v1/insights/{email}). For any other email, known or not, the answer is 403 with code INSIGHTS_REQUIRED. A page holds at most 50 sources. X-Reacon-Cursor and X-Reacon-Limit override query values. A full page can carry a cursor even if the next page is empty; continue until nextCursor is null.
+     * Returns a cursor page of source mentions, for an email your team has opened in Web insights this month (GET /v1/insights/{email}). For any other email, known or not, the answer is 403 with code INSIGHTS_REQUIRED and insightsUrl, the page that opens it. A page holds at most 50 sources: a higher limit is accepted and answered with 50, so follow nextCursor to read them all. X-Reacon-Cursor and X-Reacon-Limit override query values. A full page can carry a cursor even if the next page is empty; continue until nextCursor is null.
      * List sources mentioning an email
      */
     listEmailMentions(requestParameters: ListEmailMentionsRequest, initOverrides?: runtime.RequestOptions | runtime.InitOverrideFunction): Promise<EmailMentionsPage>;
@@ -203,6 +210,7 @@ export interface EmailsApiInterface {
      * @param {number} [limit] 
      * @param {number} [offset] 
      * @param {string} [cursor] 
+     * @param {number} [sourcesLimit] Accepted and ignored: this list no longer carries sources.
      * @param {'true' | 'false'} [onlyIfFree] 
      * @param {string} [xReaconCursor] Overrides the query cursor.
      * @param {number} [xReaconLimit] Page size; capped by the query limit when both are provided.
@@ -212,12 +220,13 @@ export interface EmailsApiInterface {
     listEmailsRequestOpts(requestParameters: ListEmailsRequest): Promise<runtime.RequestOpts>;
 
     /**
-     * Lists emails. Revealed emails carry active_sources, the number of distinct pages that showed them recently (currently the last 30 days), or null when unknown. This request may consume credits even though it uses GET. The nextCursor value is null at the end. X-Reacon-Cursor overrides cursor; when both limits are present, the smaller limit applies. Do not automatically retry a failed or interrupted request.
+     * Lists emails. sources is deprecated and always empty, and sourcesLimit is ignored: use listEmailMentions for the sources. Revealed emails carry active_sources, the number of distinct pages that showed them recently (currently the last 30 days), or null when unknown. This request may consume credits even though it uses GET. The nextCursor value is null at the end. X-Reacon-Cursor overrides cursor; when both limits are present, the smaller limit applies. Do not automatically retry a failed or interrupted request.
      * @summary List and reveal emails for a domain
      * @param {string} domain 
      * @param {number} [limit] 
      * @param {number} [offset] 
      * @param {string} [cursor] 
+     * @param {number} [sourcesLimit] Accepted and ignored: this list no longer carries sources.
      * @param {'true' | 'false'} [onlyIfFree] 
      * @param {string} [xReaconCursor] Overrides the query cursor.
      * @param {number} [xReaconLimit] Page size; capped by the query limit when both are provided.
@@ -228,7 +237,7 @@ export interface EmailsApiInterface {
     listEmailsRaw(requestParameters: ListEmailsRequest, initOverrides?: runtime.RequestOptions | runtime.InitOverrideFunction): Promise<runtime.ApiResponse<EmailPage>>;
 
     /**
-     * Lists emails. Revealed emails carry active_sources, the number of distinct pages that showed them recently (currently the last 30 days), or null when unknown. This request may consume credits even though it uses GET. The nextCursor value is null at the end. X-Reacon-Cursor overrides cursor; when both limits are present, the smaller limit applies. Do not automatically retry a failed or interrupted request.
+     * Lists emails. sources is deprecated and always empty, and sourcesLimit is ignored: use listEmailMentions for the sources. Revealed emails carry active_sources, the number of distinct pages that showed them recently (currently the last 30 days), or null when unknown. This request may consume credits even though it uses GET. The nextCursor value is null at the end. X-Reacon-Cursor overrides cursor; when both limits are present, the smaller limit applies. Do not automatically retry a failed or interrupted request.
      * List and reveal emails for a domain
      */
     listEmails(requestParameters: ListEmailsRequest, initOverrides?: runtime.RequestOptions | runtime.InitOverrideFunction): Promise<EmailPage>;
@@ -236,17 +245,19 @@ export interface EmailsApiInterface {
     /**
      * Creates request options for revealEmail without sending the request
      * @param {string} email 
-     * @param {number} [limit] Ignored, removed in the next release.
+     * @param {number} [limit] Accepted and ignored: a reveal no longer carries sources.
+     * @param {number} [xReaconLimit] Accepted and ignored: a reveal no longer carries sources.
      * @throws {RequiredError}
      * @memberof EmailsApiInterface
      */
     revealEmailRequestOpts(requestParameters: RevealEmailRequest): Promise<runtime.RequestOpts>;
 
     /**
-     * Reveals an email profile and may create a team lead. active_sources is the number of distinct pages that showed the email recently (currently the last 30 days), or null when unknown. 0 does not mean that there are no sources: we may not have visited those pages again yet; last_seen says when a page last showed the email. The pages themselves, older and imported ones included, are part of Web insights. May spend credits despite using GET. A 404 uses a nested error object. Do not automatically retry an interrupted request.
+     * Reveals an email profile and may create a team lead. active_sources is the number of distinct pages that showed the email recently (currently the last 30 days), or null when unknown. 0 does not mean that there are no sources: we may not have visited those pages again yet; last_seen says when a page last showed the email. The pages themselves, older and imported ones included, are part of Web insights: mentions is deprecated and always an empty list, use listEmailMentions. May spend credits despite using GET. A 404 uses a nested error object. Do not automatically retry an interrupted request.
      * @summary Reveal an email profile
      * @param {string} email 
-     * @param {number} [limit] Ignored, removed in the next release.
+     * @param {number} [limit] Accepted and ignored: a reveal no longer carries sources.
+     * @param {number} [xReaconLimit] Accepted and ignored: a reveal no longer carries sources.
      * @param {*} [options] Override http request option.
      * @throws {RequiredError}
      * @memberof EmailsApiInterface
@@ -254,7 +265,7 @@ export interface EmailsApiInterface {
     revealEmailRaw(requestParameters: RevealEmailRequest, initOverrides?: runtime.RequestOptions | runtime.InitOverrideFunction): Promise<runtime.ApiResponse<EmailRevealResponse>>;
 
     /**
-     * Reveals an email profile and may create a team lead. active_sources is the number of distinct pages that showed the email recently (currently the last 30 days), or null when unknown. 0 does not mean that there are no sources: we may not have visited those pages again yet; last_seen says when a page last showed the email. The pages themselves, older and imported ones included, are part of Web insights. May spend credits despite using GET. A 404 uses a nested error object. Do not automatically retry an interrupted request.
+     * Reveals an email profile and may create a team lead. active_sources is the number of distinct pages that showed the email recently (currently the last 30 days), or null when unknown. 0 does not mean that there are no sources: we may not have visited those pages again yet; last_seen says when a page last showed the email. The pages themselves, older and imported ones included, are part of Web insights: mentions is deprecated and always an empty list, use listEmailMentions. May spend credits despite using GET. A 404 uses a nested error object. Do not automatically retry an interrupted request.
      * Reveal an email profile
      */
     revealEmail(requestParameters: RevealEmailRequest, initOverrides?: runtime.RequestOptions | runtime.InitOverrideFunction): Promise<EmailRevealResponse>;
@@ -262,17 +273,19 @@ export interface EmailsApiInterface {
     /**
      * Creates request options for revealEmailById without sending the request
      * @param {string} id 
-     * @param {number} [limit] Ignored, removed in the next release.
+     * @param {number} [limit] Accepted and ignored: a reveal no longer carries sources.
+     * @param {number} [xReaconLimit] Accepted and ignored: a reveal no longer carries sources.
      * @throws {RequiredError}
      * @memberof EmailsApiInterface
      */
     revealEmailByIdRequestOpts(requestParameters: RevealEmailByIdRequest): Promise<runtime.RequestOpts>;
 
     /**
-     * Reveals an email profile by its stable ID, with active_sources as in revealEmail. May spend credits and create a lead. A 404 uses a nested error object. Do not automatically retry.
+     * Reveals an email profile by its stable ID, with active_sources and the always empty, deprecated mentions as in revealEmail. May spend credits and create a lead. A 404 uses a nested error object. Do not automatically retry.
      * @summary Reveal an email profile by ID
      * @param {string} id 
-     * @param {number} [limit] Ignored, removed in the next release.
+     * @param {number} [limit] Accepted and ignored: a reveal no longer carries sources.
+     * @param {number} [xReaconLimit] Accepted and ignored: a reveal no longer carries sources.
      * @param {*} [options] Override http request option.
      * @throws {RequiredError}
      * @memberof EmailsApiInterface
@@ -280,7 +293,7 @@ export interface EmailsApiInterface {
     revealEmailByIdRaw(requestParameters: RevealEmailByIdRequest, initOverrides?: runtime.RequestOptions | runtime.InitOverrideFunction): Promise<runtime.ApiResponse<EmailRevealResponse>>;
 
     /**
-     * Reveals an email profile by its stable ID, with active_sources as in revealEmail. May spend credits and create a lead. A 404 uses a nested error object. Do not automatically retry.
+     * Reveals an email profile by its stable ID, with active_sources and the always empty, deprecated mentions as in revealEmail. May spend credits and create a lead. A 404 uses a nested error object. Do not automatically retry.
      * Reveal an email profile by ID
      */
     revealEmailById(requestParameters: RevealEmailByIdRequest, initOverrides?: runtime.RequestOptions | runtime.InitOverrideFunction): Promise<EmailRevealResponse>;
@@ -391,7 +404,7 @@ export class EmailsApi extends runtime.BaseAPI implements EmailsApiInterface {
     }
 
     /**
-     * Returns a cursor page of source mentions, for an email your team has opened in Web insights this month (GET /v1/insights/{email}). For any other email, known or not, the answer is 403 with code INSIGHTS_REQUIRED. A page holds at most 50 sources. X-Reacon-Cursor and X-Reacon-Limit override query values. A full page can carry a cursor even if the next page is empty; continue until nextCursor is null.
+     * Returns a cursor page of source mentions, for an email your team has opened in Web insights this month (GET /v1/insights/{email}). For any other email, known or not, the answer is 403 with code INSIGHTS_REQUIRED and insightsUrl, the page that opens it. A page holds at most 50 sources: a higher limit is accepted and answered with 50, so follow nextCursor to read them all. X-Reacon-Cursor and X-Reacon-Limit override query values. A full page can carry a cursor even if the next page is empty; continue until nextCursor is null.
      * List sources mentioning an email
      */
     async listEmailMentionsRaw(requestParameters: ListEmailMentionsRequest, initOverrides?: runtime.RequestOptions | runtime.InitOverrideFunction): Promise<runtime.ApiResponse<EmailMentionsPage>> {
@@ -402,7 +415,7 @@ export class EmailsApi extends runtime.BaseAPI implements EmailsApiInterface {
     }
 
     /**
-     * Returns a cursor page of source mentions, for an email your team has opened in Web insights this month (GET /v1/insights/{email}). For any other email, known or not, the answer is 403 with code INSIGHTS_REQUIRED. A page holds at most 50 sources. X-Reacon-Cursor and X-Reacon-Limit override query values. A full page can carry a cursor even if the next page is empty; continue until nextCursor is null.
+     * Returns a cursor page of source mentions, for an email your team has opened in Web insights this month (GET /v1/insights/{email}). For any other email, known or not, the answer is 403 with code INSIGHTS_REQUIRED and insightsUrl, the page that opens it. A page holds at most 50 sources: a higher limit is accepted and answered with 50, so follow nextCursor to read them all. X-Reacon-Cursor and X-Reacon-Limit override query values. A full page can carry a cursor even if the next page is empty; continue until nextCursor is null.
      * List sources mentioning an email
      */
     async listEmailMentions(requestParameters: ListEmailMentionsRequest, initOverrides?: runtime.RequestOptions | runtime.InitOverrideFunction): Promise<EmailMentionsPage> {
@@ -439,6 +452,10 @@ export class EmailsApi extends runtime.BaseAPI implements EmailsApiInterface {
             queryParameters['cursor'] = requestParameters['cursor'];
         }
 
+        if (requestParameters['sourcesLimit'] != null) {
+            queryParameters['sourcesLimit'] = requestParameters['sourcesLimit'];
+        }
+
         if (requestParameters['onlyIfFree'] != null) {
             queryParameters['onlyIfFree'] = requestParameters['onlyIfFree'];
         }
@@ -469,7 +486,7 @@ export class EmailsApi extends runtime.BaseAPI implements EmailsApiInterface {
     }
 
     /**
-     * Lists emails. Revealed emails carry active_sources, the number of distinct pages that showed them recently (currently the last 30 days), or null when unknown. This request may consume credits even though it uses GET. The nextCursor value is null at the end. X-Reacon-Cursor overrides cursor; when both limits are present, the smaller limit applies. Do not automatically retry a failed or interrupted request.
+     * Lists emails. sources is deprecated and always empty, and sourcesLimit is ignored: use listEmailMentions for the sources. Revealed emails carry active_sources, the number of distinct pages that showed them recently (currently the last 30 days), or null when unknown. This request may consume credits even though it uses GET. The nextCursor value is null at the end. X-Reacon-Cursor overrides cursor; when both limits are present, the smaller limit applies. Do not automatically retry a failed or interrupted request.
      * List and reveal emails for a domain
      */
     async listEmailsRaw(requestParameters: ListEmailsRequest, initOverrides?: runtime.RequestOptions | runtime.InitOverrideFunction): Promise<runtime.ApiResponse<EmailPage>> {
@@ -480,7 +497,7 @@ export class EmailsApi extends runtime.BaseAPI implements EmailsApiInterface {
     }
 
     /**
-     * Lists emails. Revealed emails carry active_sources, the number of distinct pages that showed them recently (currently the last 30 days), or null when unknown. This request may consume credits even though it uses GET. The nextCursor value is null at the end. X-Reacon-Cursor overrides cursor; when both limits are present, the smaller limit applies. Do not automatically retry a failed or interrupted request.
+     * Lists emails. sources is deprecated and always empty, and sourcesLimit is ignored: use listEmailMentions for the sources. Revealed emails carry active_sources, the number of distinct pages that showed them recently (currently the last 30 days), or null when unknown. This request may consume credits even though it uses GET. The nextCursor value is null at the end. X-Reacon-Cursor overrides cursor; when both limits are present, the smaller limit applies. Do not automatically retry a failed or interrupted request.
      * List and reveal emails for a domain
      */
     async listEmails(requestParameters: ListEmailsRequest, initOverrides?: runtime.RequestOptions | runtime.InitOverrideFunction): Promise<EmailPage> {
@@ -507,6 +524,10 @@ export class EmailsApi extends runtime.BaseAPI implements EmailsApiInterface {
 
         const headerParameters: runtime.HTTPHeaders = {};
 
+        if (requestParameters['xReaconLimit'] != null) {
+            headerParameters['x-reacon-limit'] = String(requestParameters['xReaconLimit']);
+        }
+
         if (this.configuration && this.configuration.apiKey) {
             headerParameters["X-API-Key"] = await this.configuration.apiKey("X-API-Key"); // ApiKey authentication
         }
@@ -524,7 +545,7 @@ export class EmailsApi extends runtime.BaseAPI implements EmailsApiInterface {
     }
 
     /**
-     * Reveals an email profile and may create a team lead. active_sources is the number of distinct pages that showed the email recently (currently the last 30 days), or null when unknown. 0 does not mean that there are no sources: we may not have visited those pages again yet; last_seen says when a page last showed the email. The pages themselves, older and imported ones included, are part of Web insights. May spend credits despite using GET. A 404 uses a nested error object. Do not automatically retry an interrupted request.
+     * Reveals an email profile and may create a team lead. active_sources is the number of distinct pages that showed the email recently (currently the last 30 days), or null when unknown. 0 does not mean that there are no sources: we may not have visited those pages again yet; last_seen says when a page last showed the email. The pages themselves, older and imported ones included, are part of Web insights: mentions is deprecated and always an empty list, use listEmailMentions. May spend credits despite using GET. A 404 uses a nested error object. Do not automatically retry an interrupted request.
      * Reveal an email profile
      */
     async revealEmailRaw(requestParameters: RevealEmailRequest, initOverrides?: runtime.RequestOptions | runtime.InitOverrideFunction): Promise<runtime.ApiResponse<EmailRevealResponse>> {
@@ -535,7 +556,7 @@ export class EmailsApi extends runtime.BaseAPI implements EmailsApiInterface {
     }
 
     /**
-     * Reveals an email profile and may create a team lead. active_sources is the number of distinct pages that showed the email recently (currently the last 30 days), or null when unknown. 0 does not mean that there are no sources: we may not have visited those pages again yet; last_seen says when a page last showed the email. The pages themselves, older and imported ones included, are part of Web insights. May spend credits despite using GET. A 404 uses a nested error object. Do not automatically retry an interrupted request.
+     * Reveals an email profile and may create a team lead. active_sources is the number of distinct pages that showed the email recently (currently the last 30 days), or null when unknown. 0 does not mean that there are no sources: we may not have visited those pages again yet; last_seen says when a page last showed the email. The pages themselves, older and imported ones included, are part of Web insights: mentions is deprecated and always an empty list, use listEmailMentions. May spend credits despite using GET. A 404 uses a nested error object. Do not automatically retry an interrupted request.
      * Reveal an email profile
      */
     async revealEmail(requestParameters: RevealEmailRequest, initOverrides?: runtime.RequestOptions | runtime.InitOverrideFunction): Promise<EmailRevealResponse> {
@@ -562,6 +583,10 @@ export class EmailsApi extends runtime.BaseAPI implements EmailsApiInterface {
 
         const headerParameters: runtime.HTTPHeaders = {};
 
+        if (requestParameters['xReaconLimit'] != null) {
+            headerParameters['x-reacon-limit'] = String(requestParameters['xReaconLimit']);
+        }
+
         if (this.configuration && this.configuration.apiKey) {
             headerParameters["X-API-Key"] = await this.configuration.apiKey("X-API-Key"); // ApiKey authentication
         }
@@ -579,7 +604,7 @@ export class EmailsApi extends runtime.BaseAPI implements EmailsApiInterface {
     }
 
     /**
-     * Reveals an email profile by its stable ID, with active_sources as in revealEmail. May spend credits and create a lead. A 404 uses a nested error object. Do not automatically retry.
+     * Reveals an email profile by its stable ID, with active_sources and the always empty, deprecated mentions as in revealEmail. May spend credits and create a lead. A 404 uses a nested error object. Do not automatically retry.
      * Reveal an email profile by ID
      */
     async revealEmailByIdRaw(requestParameters: RevealEmailByIdRequest, initOverrides?: runtime.RequestOptions | runtime.InitOverrideFunction): Promise<runtime.ApiResponse<EmailRevealResponse>> {
@@ -590,7 +615,7 @@ export class EmailsApi extends runtime.BaseAPI implements EmailsApiInterface {
     }
 
     /**
-     * Reveals an email profile by its stable ID, with active_sources as in revealEmail. May spend credits and create a lead. A 404 uses a nested error object. Do not automatically retry.
+     * Reveals an email profile by its stable ID, with active_sources and the always empty, deprecated mentions as in revealEmail. May spend credits and create a lead. A 404 uses a nested error object. Do not automatically retry.
      * Reveal an email profile by ID
      */
     async revealEmailById(requestParameters: RevealEmailByIdRequest, initOverrides?: runtime.RequestOptions | runtime.InitOverrideFunction): Promise<EmailRevealResponse> {
