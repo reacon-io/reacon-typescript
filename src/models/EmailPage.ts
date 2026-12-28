@@ -28,6 +28,10 @@ import {
  */
 export interface EmailPage {
     /**
+     * True when the page ends where the free plan does and there are more emails.
+     */
+    limitedByPlan?: boolean;
+    /**
      * 
      */
     nextCursor: string | null;
@@ -35,6 +39,10 @@ export interface EmailPage {
      * 
      */
     results: Array<EmailPageResultsInner>;
+    /**
+     * Every email known at the domain, whatever this page shows.
+     */
+    total?: number;
 }
 
 /**
@@ -56,8 +64,10 @@ export function EmailPageFromJSONTyped(json: any, ignoreDiscriminator: boolean):
     }
     return {
         
+        'limitedByPlan': json['limitedByPlan'] == null ? undefined : json['limitedByPlan'],
         'nextCursor': json['nextCursor'],
         'results': ((json['results'] as Array<any>).map(EmailPageResultsInnerFromJSON)),
+        'total': json['total'] == null ? undefined : json['total'],
     };
 }
 
@@ -72,8 +82,10 @@ export function EmailPageToJSONTyped(value?: EmailPage | null, ignoreDiscriminat
 
     return {
         
+        'limitedByPlan': value['limitedByPlan'],
         'nextCursor': value['nextCursor'],
         'results': ((value['results'] as Array<any>).map(EmailPageResultsInnerToJSON)),
+        'total': value['total'],
     };
 }
 

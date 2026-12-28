@@ -162,7 +162,7 @@ export interface PaginationOptions {
   timeoutMs?: number;
 }
 export interface EmailPaginationOptions extends PaginationOptions {
-  /** Explicit acknowledgement that listEmails may spend credits on every page. Not a spending cap. */
+  /** @deprecated Without effect: listing people is free. */
   allowPaidRequests?: boolean;
 }
 type CursorRequest = { cursor?: string; limit?: number; offset?: number; xReaconCursor?: string; xReaconLimit?: number };
@@ -234,11 +234,10 @@ export class EmailsClient extends EmailsApi {
     const limit = request.xReaconLimit ?? (headers.has('X-Reacon-Limit') ? Number(headers.get('X-Reacon-Limit')) : undefined);
     return { ...request, xReaconCursor: cursor, xReaconLimit: limit };
   }
-  /** Every page may consume credits unless onlyIfFree is explicitly enabled. */
+  /** Listing people is free; revealing one costs a credit. */
   pages(request: Omit<ListEmailsRequest, 'offset'>, options: EmailPaginationOptions = {}) {
     const query = this.paginationRequest(request), settings = { ...options };
     return cursorPages(query, settings, (next, pageOptions) => {
-      if (query.onlyIfFree !== 'true' && settings.allowPaidRequests !== true) throw new TypeError('Set onlyIfFree to true or acknowledge allowPaidRequests');
       return this.listEmails(next, this.pageOverrides(next, pageOptions));
     });
   }

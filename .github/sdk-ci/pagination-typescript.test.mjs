@@ -88,14 +88,13 @@ test('cancellation before first fetch and between buffered items stops work', as
 });
 test('API credit rejection ends iteration with no retry and an inspectable error', async () => {
   const { client, calls } = fixture([new Response(JSON.stringify({ code: 'insufficient_credits' }), { status: 402, headers: { 'content-type': 'application/json' } })]);
-  await assert.rejects(collect(client.emails.items({ domain: 'example.invalid' }, { allowPaidRequests: true })), error => error instanceof sdk.ResponseError && error.status === 402 && error.code === 'insufficient_credits');
+  await assert.rejects(collect(client.emails.items({ domain: 'example.invalid' })), error => error instanceof sdk.ResponseError && error.status === 402 && error.code === 'insufficient_credits');
   assert.equal(calls.length, 1);
 });
-test('email iteration requires explicit free-only mode or paid-request acknowledgement', async () => {
-  const { client, calls } = fixture([page([])]);
-  await assert.rejects(collect(client.emails.items({ domain: 'example.invalid' })), TypeError); assert.equal(calls.length, 0);
-  await collect(client.emails.items({ domain: 'example.invalid', onlyIfFree: 'true', sourcesLimit: 3 }));
-  assert.equal(calls[0].url.searchParams.get('onlyIfFree'), 'true'); assert.equal(calls[0].url.searchParams.get('sourcesLimit'), '3');
+test('listing emails is free and needs no acknowledgement', async () => {
+  const { client, calls } = fixture([page(['one'])]);
+  assert.equal((await collect(client.emails.items({ domain: 'example.invalid', sourcesLimit: 3 }))).length, 1);
+  assert.equal(calls.length, 1); assert.equal(calls[0].url.searchParams.get('sourcesLimit'), '3');
 });
 test('email header cursor precedence advances without stale case-insensitive headers', async () => {
   const { client, calls } = fixture([page([], 'second'), page([])], { headers: { 'x-reacon-cursor': 'configured', 'x-reacon-limit': '3' } });

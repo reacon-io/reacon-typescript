@@ -19,7 +19,7 @@ export const BASE_PATH = "https://api.reacon.io".replace(/\/+$/, "");
 export interface ConfigurationParameters {
     /** Opt-in bounded retries on audited reads only. Other operations remain single-attempt. */
     safeRetries?: RetryOptions;
-    /** Total network deadline through body reads; defaults to 30000 milliseconds. */
+    /** Total network deadline through body reads; defaults to 30000 milliseconds, and to 90000 for getEmailInsights. */
     requestTimeoutMs?: number;
     fetchApi?: FetchAPI; // override for fetch implementation
     middleware?: Middleware[]; // middleware to apply before/after fetch requests
@@ -46,6 +46,9 @@ export class Configuration {
     }
 
     get requestTimeoutMs(): number { return this.configuration.requestTimeoutMs ?? 30_000; }
+
+    /** @internal */
+    get configuredRequestTimeoutMs(): number | undefined { return this.configuration.requestTimeoutMs; }
 
     get safeRetries(): RetryOptions | undefined { return this.configuration.safeRetries; }
 
@@ -213,7 +216,7 @@ export class BaseAPI {
         }
         let response: Response | undefined = undefined;
         try {
-            response = await fetchWithRequestPolicy(this.configuration.fetchApi || fetch, fetchParams.url, fetchParams.init, this.configuration.requestTimeoutMs, this.configuration.safeRetries);
+            response = await fetchWithRequestPolicy(this.configuration.fetchApi || fetch, fetchParams.url, fetchParams.init, this.configuration.configuredRequestTimeoutMs, this.configuration.safeRetries);
         } catch (e) {
             for (const middleware of this.middleware) {
                 if (middleware.onError) {

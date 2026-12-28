@@ -76,10 +76,15 @@ export function responseErrorCode(body: unknown): string | undefined {
   return undefined;
 }
 
+/** A Web insights search can take about 50 seconds; every other call keeps 30. */
+function operationTimeoutMs(url: string): number {
+  return /^\/v1\/insights\/[^/]+$/.test(new URL(url).pathname) ? 90_000 : 30_000;
+}
+
 /** One attempt by default, bounded opt-in retries on audited reads only; the deadline remains active until
  * the body ends or is cancelled, including when callers use a Raw method. */
-export async function fetchWithRequestPolicy(fetchApi: typeof fetch, url: string, options: RequestOptions, defaultTimeoutMs: number, defaultRetries?: RetryOptions): Promise<Response> {
-  const timeoutMs = options.timeoutMs ?? defaultTimeoutMs;
+export async function fetchWithRequestPolicy(fetchApi: typeof fetch, url: string, options: RequestOptions, defaultTimeoutMs: number | undefined, defaultRetries?: RetryOptions): Promise<Response> {
+  const timeoutMs = options.timeoutMs ?? defaultTimeoutMs ?? operationTimeoutMs(url);
   if (!Number.isFinite(timeoutMs) || timeoutMs <= 0 || timeoutMs > 2_147_483_647) throw new RangeError('timeoutMs must be positive and at most 2147483647');
   const eligible = auditedRead(options.method ?? 'GET', url) && options.body == null;
   const retry = options.retry === undefined ? (eligible ? defaultRetries : undefined) : options.retry;
