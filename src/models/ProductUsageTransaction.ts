@@ -24,6 +24,10 @@ export interface ProductUsageTransaction {
      */
     amount: number;
     /**
+     * The amount in halves of a credit; amount rounds it away from zero.
+     */
+    amountExact?: number;
+    /**
      * 
      */
     description: string | null;
@@ -64,6 +68,7 @@ export function ProductUsageTransactionFromJSONTyped(json: any, ignoreDiscrimina
     return {
         
         'amount': json['amount'],
+        'amountExact': json['amountExact'] == null ? undefined : json['amountExact'],
         'description': json['description'],
         'id': json['id'],
         'occurredAt': json['occurredAt'],
@@ -83,6 +88,7 @@ export function ProductUsageTransactionToJSONTyped(value?: ProductUsageTransacti
     return {
         
         'amount': value['amount'],
+        'amountExact': value['amountExact'],
         'description': value['description'],
         'id': value['id'],
         'occurredAt': value['occurredAt'],

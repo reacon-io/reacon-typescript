@@ -24,6 +24,10 @@ export interface ProductAccountInfoOutput {
      */
     creditsAvailable: number;
     /**
+     * Credits left in halves of a credit; creditsAvailable rounds it down.
+     */
+    creditsAvailableExact?: number;
+    /**
      * 
      */
     id: string;
@@ -64,6 +68,7 @@ export function ProductAccountInfoOutputFromJSONTyped(json: any, ignoreDiscrimin
     return {
         
         'creditsAvailable': json['creditsAvailable'],
+        'creditsAvailableExact': json['creditsAvailableExact'] == null ? undefined : json['creditsAvailableExact'],
         'id': json['id'],
         'name': json['name'],
         'plan': json['plan'],
@@ -83,6 +88,7 @@ export function ProductAccountInfoOutputToJSONTyped(value?: ProductAccountInfoOu
     return {
         
         'creditsAvailable': value['creditsAvailable'],
+        'creditsAvailableExact': value['creditsAvailableExact'],
         'id': value['id'],
         'name': value['name'],
         'plan': value['plan'],
