@@ -13,6 +13,21 @@
  */
 
 import { mapValues } from '../runtime.js';
+import type { InsightPlatformAccount } from './InsightPlatformAccount.js';
+import {
+    InsightPlatformAccountFromJSON,
+    InsightPlatformAccountFromJSONTyped,
+    InsightPlatformAccountToJSON,
+    InsightPlatformAccountToJSONTyped,
+} from './InsightPlatformAccount.js';
+import type { InsightPlatformGroup } from './InsightPlatformGroup.js';
+import {
+    InsightPlatformGroupFromJSON,
+    InsightPlatformGroupFromJSONTyped,
+    InsightPlatformGroupToJSON,
+    InsightPlatformGroupToJSONTyped,
+} from './InsightPlatformGroup.js';
+
 /**
  * 
  * @export
@@ -23,7 +38,15 @@ export interface InsightPlatformDetectedEvent {
     /**
      * 
      */
+    account?: InsightPlatformAccount;
+    /**
+     * 
+     */
     email: string;
+    /**
+     * 
+     */
+    group?: InsightPlatformGroup;
     /**
      * Known values: platform_detected. Clients preserve future values.
      */
@@ -55,7 +78,9 @@ export function InsightPlatformDetectedEventFromJSONTyped(json: any, ignoreDiscr
     return {
         
             ...json,
+        'account': json['account'] == null ? undefined : InsightPlatformAccountFromJSON(json['account']),
         'email': json['email'],
+        'group': json['group'] == null ? undefined : InsightPlatformGroupFromJSON(json['group']),
         'kind': json['kind'],
         'platform': json['platform'],
     };
@@ -73,7 +98,9 @@ export function InsightPlatformDetectedEventToJSONTyped(value?: InsightPlatformD
     return {
         
             ...value,
+        'account': InsightPlatformAccountToJSON(value['account']),
         'email': value['email'],
+        'group': InsightPlatformGroupToJSON(value['group']),
         'kind': value['kind'],
         'platform': value['platform'],
     };
