@@ -20,6 +20,13 @@ import {
     InsightPlatformScanToJSON,
     InsightPlatformScanToJSONTyped,
 } from './InsightPlatformScan.js';
+import type { InsightAccounts } from './InsightAccounts.js';
+import {
+    InsightAccountsFromJSON,
+    InsightAccountsFromJSONTyped,
+    InsightAccountsToJSON,
+    InsightAccountsToJSONTyped,
+} from './InsightAccounts.js';
 import type { InsightMention } from './InsightMention.js';
 import {
     InsightMentionFromJSON,
@@ -35,6 +42,10 @@ import {
  */
 export interface InsightsResponse {
     [key: string]: any | any;
+    /**
+     * 
+     */
+    accounts?: InsightAccounts;
     /**
      * 
      */
@@ -75,6 +86,7 @@ export function InsightsResponseFromJSONTyped(json: any, ignoreDiscriminator: bo
     return {
         
             ...json,
+        'accounts': json['accounts'] == null ? undefined : InsightAccountsFromJSON(json['accounts']),
         'email': json['email'],
         'mentions': ((json['mentions'] as Array<any>).map(InsightMentionFromJSON)),
         'platforms': json['platforms'],
@@ -94,6 +106,7 @@ export function InsightsResponseToJSONTyped(value?: InsightsResponse | null, ign
     return {
         
             ...value,
+        'accounts': InsightAccountsToJSON(value['accounts']),
         'email': value['email'],
         'mentions': ((value['mentions'] as Array<any>).map(InsightMentionToJSON)),
         'platforms': value['platforms'],

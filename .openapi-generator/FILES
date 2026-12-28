@@ -111,6 +111,7 @@ src/models/HubSpotConfigurationOptionsResponseOptions.ts
 src/models/HubSpotConfigurationOptionsResponseOptionsOwnersInner.ts
 src/models/HubSpotConfigurationOptionsResponseOptionsPipelinesInner.ts
 src/models/HubSpotConfigurationOptionsResponseOptionsPipelinesInnerStagesInner.ts
+src/models/InsightAccounts.ts
 src/models/InsightAddress.ts
 src/models/InsightAddressEntry.ts
 src/models/InsightAttribute.ts
@@ -118,6 +119,7 @@ src/models/InsightErrorEvent.ts
 src/models/InsightEvidence.ts
 src/models/InsightFinalEvent.ts
 src/models/InsightGeo.ts
+src/models/InsightIconCrop.ts
 src/models/InsightIdentifier.ts
 src/models/InsightJurisdiction.ts
 src/models/InsightMention.ts
@@ -127,7 +129,9 @@ src/models/InsightMentionInsightEvent.ts
 src/models/InsightOffice.ts
 src/models/InsightOrganization.ts
 src/models/InsightPhone.ts
+src/models/InsightPlatformAccount.ts
 src/models/InsightPlatformDetectedEvent.ts
+src/models/InsightPlatformGroup.ts
 src/models/InsightPlatformProgressEvent.ts
 src/models/InsightPlatformScan.ts
 src/models/InsightPlatformScanEvent.ts
