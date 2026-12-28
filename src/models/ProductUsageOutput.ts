@@ -24,9 +24,17 @@ export interface ProductUsageOutput {
      */
     creditsAvailable: number;
     /**
+     * Credits left in halves of a credit; creditsAvailable rounds it down.
+     */
+    creditsAvailableExact?: number;
+    /**
      * 
      */
     creditsUsed: number;
+    /**
+     * Credits used in halves of a credit; creditsUsed rounds it up.
+     */
+    creditsUsedExact?: number;
     /**
      * 
      */
@@ -59,7 +67,9 @@ export function ProductUsageOutputFromJSONTyped(json: any, ignoreDiscriminator: 
     return {
         
         'creditsAvailable': json['creditsAvailable'],
+        'creditsAvailableExact': json['creditsAvailableExact'] == null ? undefined : json['creditsAvailableExact'],
         'creditsUsed': json['creditsUsed'],
+        'creditsUsedExact': json['creditsUsedExact'] == null ? undefined : json['creditsUsedExact'],
         'nextExpiration': json['nextExpiration'],
         'requests': json['requests'],
     };
@@ -77,7 +87,9 @@ export function ProductUsageOutputToJSONTyped(value?: ProductUsageOutput | null,
     return {
         
         'creditsAvailable': value['creditsAvailable'],
+        'creditsAvailableExact': value['creditsAvailableExact'],
         'creditsUsed': value['creditsUsed'],
+        'creditsUsedExact': value['creditsUsedExact'],
         'nextExpiration': value['nextExpiration'],
         'requests': value['requests'],
     };
