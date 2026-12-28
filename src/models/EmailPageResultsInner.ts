@@ -78,7 +78,15 @@ export interface EmailPageResultsInner {
     /**
      * 
      */
+    linkedinKnown?: boolean;
+    /**
+     * 
+     */
     position?: string | null;
+    /**
+     * 
+     */
+    positionKnown?: boolean;
     /**
      * 
      */
@@ -145,7 +153,9 @@ export function EmailPageResultsInnerFromJSONTyped(json: any, ignoreDiscriminato
         'lastName': json['last_name'] === undefined ? undefined : json['last_name'] === null ? null : json['last_name'],
         'lastSeen': json['last_seen'],
         'linkedin': json['linkedin'] === undefined ? undefined : json['linkedin'] === null ? null : json['linkedin'],
+        'linkedinKnown': json['linkedin_known'] == null ? undefined : json['linkedin_known'],
         'position': json['position'] === undefined ? undefined : json['position'] === null ? null : json['position'],
+        'positionKnown': json['position_known'] == null ? undefined : json['position_known'],
         'revealed': json['revealed'],
         'score': json['score'],
         'sources': json['sources'] == null ? undefined : ((json['sources'] as Array<any>).map(EmailPageResultsInnerSourcesInnerFromJSON)),
@@ -178,7 +188,9 @@ export function EmailPageResultsInnerToJSONTyped(value?: EmailPageResultsInner |
         'last_name': value['lastName'],
         'last_seen': value['lastSeen'],
         'linkedin': value['linkedin'],
+        'linkedin_known': value['linkedinKnown'],
         'position': value['position'],
+        'position_known': value['positionKnown'],
         'revealed': value['revealed'],
         'score': value['score'],
         'sources': value['sources'] == null ? undefined : ((value['sources'] as Array<any>).map(EmailPageResultsInnerSourcesInnerToJSON)),

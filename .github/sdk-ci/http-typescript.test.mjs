@@ -82,6 +82,25 @@ for (const scenario of ['hang-headers', 'hang-body']) test(`total deadline cover
   assert.ok(error instanceof sdk.ReaconRequestTimeoutError); assert.equal(error.timeoutMs, 80);
   assert.ok(performance.now() - started < 1500);
 });
+test('a Web insights search waits 90 seconds by default, and every limit of the caller wins', async context => {
+  const limits = [];
+  const real = globalThis.setTimeout;
+  context.mock.method(globalThis, 'setTimeout', (run, ms, ...rest) => { limits.push(ms); return real(run, ms, ...rest); });
+  // Also what the gateway answers after 75 seconds.
+  const fetchApi = async () => new Response('upstream request timeout', { status: 504, headers: { 'content-type': 'text/plain' } });
+  const limit = async (extra, options, api = sdk.InsightsApi) => {
+    limits.length = 0;
+    const client = new api(new sdk.Configuration({ apiKey: 'synthetic-key', fetchApi, ...extra }));
+    const error = await rejection(api === sdk.InsightsApi ? client.getEmailInsights({ email: 'a@example.invalid' }, options) : call(client, options));
+    assert.ok(error instanceof sdk.ResponseError); assert.equal(error.status, 504);
+    return limits[0];
+  };
+  assert.equal(await limit(), 90_000);
+  assert.equal(await limit({ requestTimeoutMs: 30_000 }), 30_000);
+  assert.equal(await limit({}, { timeoutMs: 5_000 }), 5_000);
+  assert.equal(await limit({}, undefined, sdk.DomainsApi), 30_000);
+  assert.equal(new sdk.Configuration().requestTimeoutMs, 30_000);
+});
 test('per-call options and override function can extend or shorten the configured deadline', async () => {
   assert.deepEqual(await call(client('slow-success', { requestTimeoutMs: 40 }), { timeoutMs: 800 }), expected);
   assert.deepEqual(await call(client('slow-success', { requestTimeoutMs: 40 }), async () => ({ timeoutMs: 800 })), expected);
