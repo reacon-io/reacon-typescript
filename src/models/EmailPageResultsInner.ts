@@ -112,7 +112,7 @@ export interface EmailPageResultsInner {
     /**
      * 
      */
-    updatedAt: string | null;
+    updatedAt: string;
 }
 
 /**
