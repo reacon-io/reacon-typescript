@@ -51,6 +51,10 @@ export interface InsightsResponse {
      */
     email: string;
     /**
+     * Since when your team has this result (UTC). Present only when you ask again for an email your team already has.
+     */
+    fetchedAt?: string;
+    /**
      * 
      */
     mentions: Array<InsightMention>;
@@ -88,6 +92,7 @@ export function InsightsResponseFromJSONTyped(json: any, ignoreDiscriminator: bo
             ...json,
         'accounts': json['accounts'] == null ? undefined : InsightAccountsFromJSON(json['accounts']),
         'email': json['email'],
+        'fetchedAt': json['fetchedAt'] == null ? undefined : json['fetchedAt'],
         'mentions': ((json['mentions'] as Array<any>).map(InsightMentionFromJSON)),
         'platforms': json['platforms'],
         'platformScan': InsightPlatformScanFromJSON(json['platformScan']),
@@ -108,6 +113,7 @@ export function InsightsResponseToJSONTyped(value?: InsightsResponse | null, ign
             ...value,
         'accounts': InsightAccountsToJSON(value['accounts']),
         'email': value['email'],
+        'fetchedAt': value['fetchedAt'],
         'mentions': ((value['mentions'] as Array<any>).map(InsightMentionToJSON)),
         'platforms': value['platforms'],
         'platformScan': InsightPlatformScanToJSON(value['platformScan']),
