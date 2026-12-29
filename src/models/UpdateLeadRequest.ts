@@ -54,6 +54,10 @@ export interface UpdateLeadRequest {
      */
     companyFoundedOn?: string | null;
     /**
+     * A company of the shared directory (see the companies list). null removes the link. So does any company detail with a value sent without company_id: the lead then shows only its own company details. An unknown id is refused with INVALID_COMPANY_ID.
+     */
+    companyId?: string | null;
+    /**
      * 
      */
     companyIndustry?: string | null;
@@ -147,6 +151,7 @@ export function UpdateLeadRequestFromJSONTyped(json: any, ignoreDiscriminator: b
         'company': json['company'] == null ? undefined : UpdateLeadRequestCompanyFromJSON(json['company']),
         'companyAddresses': json['company_addresses'] === undefined ? undefined : json['company_addresses'] === null ? null : ((json['company_addresses'] as Array<any>).map(CompanyListResultsInnerAddressesInnerFromJSON)),
         'companyFoundedOn': json['company_founded_on'] === undefined ? undefined : json['company_founded_on'] === null ? null : json['company_founded_on'],
+        'companyId': json['company_id'] === undefined ? undefined : json['company_id'] === null ? null : json['company_id'],
         'companyIndustry': json['company_industry'] === undefined ? undefined : json['company_industry'] === null ? null : json['company_industry'],
         'companyLinkedin': json['company_linkedin'] === undefined ? undefined : json['company_linkedin'] === null ? null : json['company_linkedin'],
         'companyLocation': json['company_location'] === undefined ? undefined : json['company_location'] === null ? null : json['company_location'],
@@ -182,6 +187,7 @@ export function UpdateLeadRequestToJSONTyped(value?: UpdateLeadRequest | null, i
         'company': UpdateLeadRequestCompanyToJSON(value['company']),
         'company_addresses': value['companyAddresses'] === undefined ? undefined : value['companyAddresses'] === null ? null : ((value['companyAddresses'] as Array<any>).map(CompanyListResultsInnerAddressesInnerToJSON)),
         'company_founded_on': value['companyFoundedOn'],
+        'company_id': value['companyId'],
         'company_industry': value['companyIndustry'],
         'company_linkedin': value['companyLinkedin'],
         'company_location': value['companyLocation'],

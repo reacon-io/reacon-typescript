@@ -180,7 +180,7 @@ export interface LeadsApiInterface {
     createLeadRequestOpts(requestParameters: CreateLeadOperationRequest): Promise<runtime.RequestOpts>;
 
     /**
-     * Creates a lead for the authenticated team. An API key cannot create leads for another team. Uses HTTP 200 with a lead envelope. No idempotency key is implemented; do not automatically retry.
+     * Creates a lead for the authenticated team. An API key cannot create leads for another team. Uses HTTP 200 with a lead envelope. When the team already has a lead with this email, created is false, that lead is returned unchanged and the submitted details are not saved. An unknown company_id is refused with INVALID_COMPANY_ID. No idempotency key is implemented; do not automatically retry.
      * @summary Create a lead in a team
      * @param {string} teamId 
      * @param {CreateLeadRequest} createLeadRequest 
@@ -191,7 +191,7 @@ export interface LeadsApiInterface {
     createLeadRaw(requestParameters: CreateLeadOperationRequest, initOverrides?: runtime.RequestOptions | runtime.InitOverrideFunction): Promise<runtime.ApiResponse<CreateLeadResponse>>;
 
     /**
-     * Creates a lead for the authenticated team. An API key cannot create leads for another team. Uses HTTP 200 with a lead envelope. No idempotency key is implemented; do not automatically retry.
+     * Creates a lead for the authenticated team. An API key cannot create leads for another team. Uses HTTP 200 with a lead envelope. When the team already has a lead with this email, created is false, that lead is returned unchanged and the submitted details are not saved. An unknown company_id is refused with INVALID_COMPANY_ID. No idempotency key is implemented; do not automatically retry.
      * Create a lead in a team
      */
     createLead(requestParameters: CreateLeadOperationRequest, initOverrides?: runtime.RequestOptions | runtime.InitOverrideFunction): Promise<CreateLeadResponse>;
@@ -324,7 +324,7 @@ export interface LeadsApiInterface {
     updateLeadRequestOpts(requestParameters: UpdateLeadOperationRequest): Promise<runtime.RequestOpts>;
 
     /**
-     * Updates a lead visible to the authenticated team and returns the updated lead envelope. This endpoint uses POST. Missing leads or an update with no changes can return 404; do not automatically replay.
+     * Updates a lead visible to the authenticated team and returns the updated lead envelope. Fields that are not sent stay as they are; null empties a field. For a lead linked to a company, a company detail with a value sent without company_id removes the link; company_id null removes it too. This endpoint uses POST. Missing leads or an update with no changes can return 404; do not automatically replay.
      * @summary Update a lead
      * @param {string} leadId 
      * @param {UpdateLeadRequest} [updateLeadRequest] 
@@ -335,7 +335,7 @@ export interface LeadsApiInterface {
     updateLeadRaw(requestParameters: UpdateLeadOperationRequest, initOverrides?: runtime.RequestOptions | runtime.InitOverrideFunction): Promise<runtime.ApiResponse<UpdateLeadResponse>>;
 
     /**
-     * Updates a lead visible to the authenticated team and returns the updated lead envelope. This endpoint uses POST. Missing leads or an update with no changes can return 404; do not automatically replay.
+     * Updates a lead visible to the authenticated team and returns the updated lead envelope. Fields that are not sent stay as they are; null empties a field. For a lead linked to a company, a company detail with a value sent without company_id removes the link; company_id null removes it too. This endpoint uses POST. Missing leads or an update with no changes can return 404; do not automatically replay.
      * Update a lead
      */
     updateLead(requestParameters: UpdateLeadOperationRequest, initOverrides?: runtime.RequestOptions | runtime.InitOverrideFunction): Promise<UpdateLeadResponse>;
@@ -389,7 +389,7 @@ export class LeadsApi extends runtime.BaseAPI implements LeadsApiInterface {
     }
 
     /**
-     * Creates a lead for the authenticated team. An API key cannot create leads for another team. Uses HTTP 200 with a lead envelope. No idempotency key is implemented; do not automatically retry.
+     * Creates a lead for the authenticated team. An API key cannot create leads for another team. Uses HTTP 200 with a lead envelope. When the team already has a lead with this email, created is false, that lead is returned unchanged and the submitted details are not saved. An unknown company_id is refused with INVALID_COMPANY_ID. No idempotency key is implemented; do not automatically retry.
      * Create a lead in a team
      */
     async createLeadRaw(requestParameters: CreateLeadOperationRequest, initOverrides?: runtime.RequestOptions | runtime.InitOverrideFunction): Promise<runtime.ApiResponse<CreateLeadResponse>> {
@@ -400,7 +400,7 @@ export class LeadsApi extends runtime.BaseAPI implements LeadsApiInterface {
     }
 
     /**
-     * Creates a lead for the authenticated team. An API key cannot create leads for another team. Uses HTTP 200 with a lead envelope. No idempotency key is implemented; do not automatically retry.
+     * Creates a lead for the authenticated team. An API key cannot create leads for another team. Uses HTTP 200 with a lead envelope. When the team already has a lead with this email, created is false, that lead is returned unchanged and the submitted details are not saved. An unknown company_id is refused with INVALID_COMPANY_ID. No idempotency key is implemented; do not automatically retry.
      * Create a lead in a team
      */
     async createLead(requestParameters: CreateLeadOperationRequest, initOverrides?: runtime.RequestOptions | runtime.InitOverrideFunction): Promise<CreateLeadResponse> {
@@ -707,7 +707,7 @@ export class LeadsApi extends runtime.BaseAPI implements LeadsApiInterface {
     }
 
     /**
-     * Updates a lead visible to the authenticated team and returns the updated lead envelope. This endpoint uses POST. Missing leads or an update with no changes can return 404; do not automatically replay.
+     * Updates a lead visible to the authenticated team and returns the updated lead envelope. Fields that are not sent stay as they are; null empties a field. For a lead linked to a company, a company detail with a value sent without company_id removes the link; company_id null removes it too. This endpoint uses POST. Missing leads or an update with no changes can return 404; do not automatically replay.
      * Update a lead
      */
     async updateLeadRaw(requestParameters: UpdateLeadOperationRequest, initOverrides?: runtime.RequestOptions | runtime.InitOverrideFunction): Promise<runtime.ApiResponse<UpdateLeadResponse>> {
@@ -718,7 +718,7 @@ export class LeadsApi extends runtime.BaseAPI implements LeadsApiInterface {
     }
 
     /**
-     * Updates a lead visible to the authenticated team and returns the updated lead envelope. This endpoint uses POST. Missing leads or an update with no changes can return 404; do not automatically replay.
+     * Updates a lead visible to the authenticated team and returns the updated lead envelope. Fields that are not sent stay as they are; null empties a field. For a lead linked to a company, a company detail with a value sent without company_id removes the link; company_id null removes it too. This endpoint uses POST. Missing leads or an update with no changes can return 404; do not automatically replay.
      * Update a lead
      */
     async updateLead(requestParameters: UpdateLeadOperationRequest, initOverrides?: runtime.RequestOptions | runtime.InitOverrideFunction): Promise<UpdateLeadResponse> {

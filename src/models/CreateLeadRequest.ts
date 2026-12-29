@@ -39,6 +39,10 @@ export interface CreateLeadRequest {
      */
     company?: CreateLeadRequestCompany;
     /**
+     * A company of the shared directory (see the companies list). Without it, and without company details, the company is found from the email domain. An unknown id is refused with INVALID_COMPANY_ID.
+     */
+    companyId?: string | null;
+    /**
      * 
      */
     email: string;
@@ -71,6 +75,7 @@ export function CreateLeadRequestFromJSONTyped(json: any, ignoreDiscriminator: b
     return {
         
         'company': json['company'] == null ? undefined : CreateLeadRequestCompanyFromJSON(json['company']),
+        'companyId': json['company_id'] === undefined ? undefined : json['company_id'] === null ? null : json['company_id'],
         'email': json['email'],
         'person': json['person'] == null ? undefined : CreateLeadRequestPersonFromJSON(json['person']),
         'tags': json['tags'] == null ? undefined : json['tags'],
@@ -89,6 +94,7 @@ export function CreateLeadRequestToJSONTyped(value?: CreateLeadRequest | null, i
     return {
         
         'company': CreateLeadRequestCompanyToJSON(value['company']),
+        'company_id': value['companyId'],
         'email': value['email'],
         'person': CreateLeadRequestPersonToJSON(value['person']),
         'tags': value['tags'],
