@@ -28,6 +28,10 @@ import {
  */
 export interface CreateLeadResponse {
     /**
+     * false when the team already had a lead with this email: that lead is returned unchanged and the submitted details are not saved.
+     */
+    created?: boolean;
+    /**
      * 
      */
     lead: CreateLeadResponseLead;
@@ -51,6 +55,7 @@ export function CreateLeadResponseFromJSONTyped(json: any, ignoreDiscriminator: 
     }
     return {
         
+        'created': json['created'] == null ? undefined : json['created'],
         'lead': CreateLeadResponseLeadFromJSON(json['lead']),
     };
 }
@@ -66,6 +71,7 @@ export function CreateLeadResponseToJSONTyped(value?: CreateLeadResponse | null,
 
     return {
         
+        'created': value['created'],
         'lead': CreateLeadResponseLeadToJSON(value['lead']),
     };
 }

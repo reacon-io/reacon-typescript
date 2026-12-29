@@ -494,6 +494,7 @@ export * from './ProductConnectedAppPushInput.js';
 export * from './ProductConnectedAppPushOutput.js';
 export * from './ProductConnectedAppsExecution.js';
 export * from './ProductConnectedAppsOutput.js';
+export * from './ProductCreatedLead.js';
 export * from './ProductCustomAttribute.js';
 export * from './ProductCustomAttributeCreateExecution.js';
 export * from './ProductCustomAttributeCreateInput.js';

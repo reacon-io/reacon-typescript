@@ -13,13 +13,13 @@
  */
 
 import { mapValues } from '../runtime.js';
-import type { ProductLeadWithAttributes } from './ProductLeadWithAttributes.js';
+import type { ProductCreatedLead } from './ProductCreatedLead.js';
 import {
-    ProductLeadWithAttributesFromJSON,
-    ProductLeadWithAttributesFromJSONTyped,
-    ProductLeadWithAttributesToJSON,
-    ProductLeadWithAttributesToJSONTyped,
-} from './ProductLeadWithAttributes.js';
+    ProductCreatedLeadFromJSON,
+    ProductCreatedLeadFromJSONTyped,
+    ProductCreatedLeadToJSON,
+    ProductCreatedLeadToJSONTyped,
+} from './ProductCreatedLead.js';
 
 /**
  * 
@@ -34,7 +34,7 @@ export interface ProductLeadCreateExecution {
     /**
      * 
      */
-    output: ProductLeadWithAttributes;
+    output: ProductCreatedLead;
     /**
      * 
      */
@@ -79,7 +79,7 @@ export function ProductLeadCreateExecutionFromJSONTyped(json: any, ignoreDiscrim
     return {
         
         'executionId': json['executionId'],
-        'output': ProductLeadWithAttributesFromJSON(json['output']),
+        'output': ProductCreatedLeadFromJSON(json['output']),
         'replay': json['replay'],
         'tool': json['tool'],
     };
@@ -97,7 +97,7 @@ export function ProductLeadCreateExecutionToJSONTyped(value?: ProductLeadCreateE
     return {
         
         'executionId': value['executionId'],
-        'output': ProductLeadWithAttributesToJSON(value['output']),
+        'output': ProductCreatedLeadToJSON(value['output']),
         'replay': value['replay'],
         'tool': value['tool'],
     };

@@ -512,6 +512,7 @@ src/models/ProductConnectedAppPushInput.ts
 src/models/ProductConnectedAppPushOutput.ts
 src/models/ProductConnectedAppsExecution.ts
 src/models/ProductConnectedAppsOutput.ts
+src/models/ProductCreatedLead.ts
 src/models/ProductCustomAttribute.ts
 src/models/ProductCustomAttributeCreateExecution.ts
 src/models/ProductCustomAttributeCreateInput.ts
