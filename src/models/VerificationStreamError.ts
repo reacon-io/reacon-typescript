@@ -13,6 +13,14 @@
  */
 
 import { mapValues } from '../runtime.js';
+import type { LastClearResult } from './LastClearResult.js';
+import {
+    LastClearResultFromJSON,
+    LastClearResultFromJSONTyped,
+    LastClearResultToJSON,
+    LastClearResultToJSONTyped,
+} from './LastClearResult.js';
+
 /**
  * 
  * @export
@@ -31,7 +39,15 @@ export interface VerificationStreamError {
     /**
      * 
      */
+    lastClear?: LastClearResult;
+    /**
+     * 
+     */
     remainingCredits?: number;
+    /**
+     * Seconds to wait before sending the request again; the same as the Retry-After header.
+     */
+    retryAfterSeconds?: number;
     /**
      * 
      */
@@ -65,7 +81,9 @@ export function VerificationStreamErrorFromJSONTyped(json: any, ignoreDiscrimina
             ...json,
         'code': json['code'],
         'error': json['error'],
+        'lastClear': json['lastClear'] == null ? undefined : LastClearResultFromJSON(json['lastClear']),
         'remainingCredits': json['remainingCredits'] == null ? undefined : json['remainingCredits'],
+        'retryAfterSeconds': json['retryAfterSeconds'] == null ? undefined : json['retryAfterSeconds'],
         'status': json['status'] == null ? undefined : json['status'],
         'updatedAt': json['updatedAt'],
     };
@@ -85,7 +103,9 @@ export function VerificationStreamErrorToJSONTyped(value?: VerificationStreamErr
             ...value,
         'code': value['code'],
         'error': value['error'],
+        'lastClear': LastClearResultToJSON(value['lastClear']),
         'remainingCredits': value['remainingCredits'],
+        'retryAfterSeconds': value['retryAfterSeconds'],
         'status': value['status'],
         'updatedAt': value['updatedAt'],
     };

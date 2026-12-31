@@ -112,6 +112,10 @@ export interface EmailPageResultsInner {
     /**
      * 
      */
+    statusCheckedAt?: string | null;
+    /**
+     * 
+     */
     updatedAt: string;
 }
 
@@ -161,6 +165,7 @@ export function EmailPageResultsInnerFromJSONTyped(json: any, ignoreDiscriminato
         'sources': json['sources'] == null ? undefined : ((json['sources'] as Array<any>).map(EmailPageResultsInnerSourcesInnerFromJSON)),
         'sourcesNextCursor': json['sourcesNextCursor'] === undefined ? undefined : json['sourcesNextCursor'] === null ? null : json['sourcesNextCursor'],
         'status': json['status'],
+        'statusCheckedAt': json['status_checked_at'] === undefined ? undefined : json['status_checked_at'] === null ? null : json['status_checked_at'],
         'updatedAt': json['updated_at'],
     };
 }
@@ -196,6 +201,7 @@ export function EmailPageResultsInnerToJSONTyped(value?: EmailPageResultsInner |
         'sources': value['sources'] == null ? undefined : ((value['sources'] as Array<any>).map(EmailPageResultsInnerSourcesInnerToJSON)),
         'sourcesNextCursor': value['sourcesNextCursor'],
         'status': value['status'],
+        'status_checked_at': value['statusCheckedAt'],
         'updated_at': value['updatedAt'],
     };
 }

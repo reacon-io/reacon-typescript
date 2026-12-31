@@ -20,6 +20,13 @@ import {
     ApiValidationIssueToJSON,
     ApiValidationIssueToJSONTyped,
 } from './ApiValidationIssue.js';
+import type { LastClearResult } from './LastClearResult.js';
+import {
+    LastClearResultFromJSON,
+    LastClearResultFromJSONTyped,
+    LastClearResultToJSON,
+    LastClearResultToJSONTyped,
+} from './LastClearResult.js';
 
 /**
  * 
@@ -47,6 +54,10 @@ export interface ApiError {
     /**
      * 
      */
+    lastClear?: LastClearResult;
+    /**
+     * 
+     */
     message?: string;
     /**
      * 
@@ -56,6 +67,10 @@ export interface ApiError {
      * 
      */
     requestId?: string;
+    /**
+     * Seconds to wait before sending the request again; the same as the Retry-After header.
+     */
+    retryAfterSeconds?: number;
     /**
      * 
      */
@@ -89,9 +104,11 @@ export function ApiErrorFromJSONTyped(json: any, ignoreDiscriminator: boolean): 
         'details': json['details'] == null ? undefined : json['details'],
         'error': json['error'],
         'issues': json['issues'] == null ? undefined : ((json['issues'] as Array<any>).map(ApiValidationIssueFromJSON)),
+        'lastClear': json['lastClear'] == null ? undefined : LastClearResultFromJSON(json['lastClear']),
         'message': json['message'] == null ? undefined : json['message'],
         'remainingCredits': json['remainingCredits'] == null ? undefined : json['remainingCredits'],
         'requestId': json['requestId'] == null ? undefined : json['requestId'],
+        'retryAfterSeconds': json['retryAfterSeconds'] == null ? undefined : json['retryAfterSeconds'],
         'statusCode': json['statusCode'] == null ? undefined : json['statusCode'],
         'updatedAt': json['updatedAt'] == null ? undefined : json['updatedAt'],
     };
@@ -113,9 +130,11 @@ export function ApiErrorToJSONTyped(value?: ApiError | null, ignoreDiscriminator
         'details': value['details'],
         'error': value['error'],
         'issues': value['issues'] == null ? undefined : ((value['issues'] as Array<any>).map(ApiValidationIssueToJSON)),
+        'lastClear': LastClearResultToJSON(value['lastClear']),
         'message': value['message'],
         'remainingCredits': value['remainingCredits'],
         'requestId': value['requestId'],
+        'retryAfterSeconds': value['retryAfterSeconds'],
         'statusCode': value['statusCode'],
         'updatedAt': value['updatedAt'],
     };

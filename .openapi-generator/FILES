@@ -165,6 +165,7 @@ src/models/IntegrationProviderList.ts
 src/models/IntegrationProviderListProvidersInner.ts
 src/models/IntegrationProviderListProvidersInnerConnectability.ts
 src/models/IntegrationProviderListProvidersInnerReadiness.ts
+src/models/LastClearResult.ts
 src/models/LeadExportInner.ts
 src/models/LeadExportInnerCompany.ts
 src/models/LeadExportInnerPerson.ts
@@ -665,6 +666,7 @@ src/models/UpdateLeadResponse.ts
 src/models/UpdateLeadResponseLead.ts
 src/models/UpdateSheetWorkflowStateRequest.ts
 src/models/VerificationFinal.ts
+src/models/VerificationPending.ts
 src/models/VerificationProgress.ts
 src/models/VerificationResponse.ts
 src/models/VerificationResult.ts

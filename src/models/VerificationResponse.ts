@@ -38,11 +38,27 @@ export interface VerificationResponse {
     /**
      * 
      */
+    message?: string;
+    /**
+     * When the mail server is asked again, if it said "later".
+     */
+    nextRetryAt?: string;
+    /**
+     * 
+     */
     result: VerificationResult;
+    /**
+     * Seconds to wait before sending the request again; the same as the Retry-After header.
+     */
+    retryAfterSeconds?: number;
     /**
      * 
      */
     stages: Array<VerificationStage>;
+    /**
+     * Only while the check is not finished: queued or processing. Clients preserve future values.
+     */
+    state?: string;
     /**
      * 
      */
@@ -70,8 +86,12 @@ export function VerificationResponseFromJSONTyped(json: any, ignoreDiscriminator
     return {
         
             ...json,
+        'message': json['message'] == null ? undefined : json['message'],
+        'nextRetryAt': json['nextRetryAt'] == null ? undefined : json['nextRetryAt'],
         'result': VerificationResultFromJSON(json['result']),
+        'retryAfterSeconds': json['retryAfterSeconds'] == null ? undefined : json['retryAfterSeconds'],
         'stages': ((json['stages'] as Array<any>).map(VerificationStageFromJSON)),
+        'state': json['state'] == null ? undefined : json['state'],
         'updatedAt': json['updatedAt'],
     };
 }
@@ -88,8 +108,12 @@ export function VerificationResponseToJSONTyped(value?: VerificationResponse | n
     return {
         
             ...value,
+        'message': value['message'],
+        'nextRetryAt': value['nextRetryAt'],
         'result': VerificationResultToJSON(value['result']),
+        'retryAfterSeconds': value['retryAfterSeconds'],
         'stages': ((value['stages'] as Array<any>).map(VerificationStageToJSON)),
+        'state': value['state'],
         'updatedAt': value['updatedAt'],
     };
 }

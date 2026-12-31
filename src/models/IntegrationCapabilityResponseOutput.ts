@@ -44,6 +44,10 @@ export interface IntegrationCapabilityResponseOutput {
     /**
      * 
      */
+    checkedAt: string;
+    /**
+     * 
+     */
     confidence: number;
     /**
      * 
@@ -57,10 +61,6 @@ export interface IntegrationCapabilityResponseOutput {
      * 
      */
     status: string;
-    /**
-     * 
-     */
-    checkedAt: string;
     /**
      * 
      */
@@ -91,11 +91,11 @@ export interface IntegrationCapabilityResponseOutput {
  * Check if a given object implements the IntegrationCapabilityResponseOutput interface.
  */
 export function instanceOfIntegrationCapabilityResponseOutput(value: object): value is IntegrationCapabilityResponseOutput {
+    if (!('checkedAt' in value) || value['checkedAt'] === undefined) return false;
     if (!('confidence' in value) || value['confidence'] === undefined) return false;
     if (!('email' in value) || value['email'] === undefined) return false;
     if (!('freshness' in value) || value['freshness'] === undefined) return false;
     if (!('status' in value) || value['status'] === undefined) return false;
-    if (!('checkedAt' in value) || value['checkedAt'] === undefined) return false;
     if (!('details' in value) || value['details'] === undefined) return false;
     if (!('score' in value) || value['score'] === undefined) return false;
     if (!('sources' in value) || value['sources'] === undefined) return false;
@@ -114,11 +114,11 @@ export function IntegrationCapabilityResponseOutputFromJSONTyped(json: any, igno
     }
     return {
         
+        'checkedAt': json['checkedAt'],
         'confidence': json['confidence'],
         'email': json['email'],
         'freshness': json['freshness'],
         'status': json['status'],
-        'checkedAt': json['checkedAt'],
         'details': CapabilityEmailVerifiedDetailsFromJSON(json['details']),
         'score': json['score'],
         'sources': json['sources'],
@@ -139,11 +139,11 @@ export function IntegrationCapabilityResponseOutputToJSONTyped(value?: Integrati
 
     return {
         
+        'checkedAt': value['checkedAt'],
         'confidence': value['confidence'],
         'email': value['email'],
         'freshness': value['freshness'],
         'status': value['status'],
-        'checkedAt': value['checkedAt'],
         'details': CapabilityEmailVerifiedDetailsToJSON(value['details']),
         'score': value['score'],
         'sources': value['sources'],

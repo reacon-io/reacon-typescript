@@ -60,6 +60,10 @@ export interface ProductLeadWithAttributes {
      */
     updatedAt: string;
     /**
+     * The day of the check behind verificationStatus, as midnight UTC. Check an address again when it is older than 30 days.
+     */
+    verificationCheckedAt?: string | null;
+    /**
      * 
      */
     verificationStatus: string | null;
@@ -103,6 +107,7 @@ export function ProductLeadWithAttributesFromJSONTyped(json: any, ignoreDiscrimi
         'position': json['position'],
         'tags': json['tags'] == null ? null : json['tags'],
         'updatedAt': json['updatedAt'],
+        'verificationCheckedAt': json['verificationCheckedAt'] === undefined ? undefined : json['verificationCheckedAt'] === null ? null : json['verificationCheckedAt'],
         'verificationStatus': json['verificationStatus'],
     };
 }
@@ -128,6 +133,7 @@ export function ProductLeadWithAttributesToJSONTyped(value?: ProductLeadWithAttr
         'position': value['position'],
         'tags': value['tags'],
         'updatedAt': value['updatedAt'],
+        'verificationCheckedAt': value['verificationCheckedAt'],
         'verificationStatus': value['verificationStatus'],
     };
 }

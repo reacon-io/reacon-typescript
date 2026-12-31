@@ -13,6 +13,14 @@
  */
 
 import { mapValues } from '../runtime.js';
+import type { LastClearResult } from './LastClearResult.js';
+import {
+    LastClearResultFromJSON,
+    LastClearResultFromJSONTyped,
+    LastClearResultToJSON,
+    LastClearResultToJSONTyped,
+} from './LastClearResult.js';
+
 /**
  * 
  * @export
@@ -24,6 +32,10 @@ export interface VerificationResult {
      * 
      */
     acceptsAll: boolean | null;
+    /**
+     * What the mail server said about the address. Missing on older stored results. Known values: accepted, recipient_invalid, route_blocked, retryable, unresolved. Clients preserve future values.
+     */
+    answer?: string;
     /**
      * 
      */
@@ -37,9 +49,21 @@ export interface VerificationResult {
      */
     catchAll: boolean;
     /**
-     * 
+     * When the mail server was asked. Earlier than the request when cached is true; only the day (midnight UTC) when it was not a check of your team.
+     */
+    checkedAt?: string;
+    /**
+     * Whether the domain is known for throwaway addresses. False also when that was not tested: read disposableChecked first.
      */
     disposable: boolean;
+    /**
+     * Whether disposable was really tested. When it is false or missing, disposable says nothing.
+     */
+    disposableChecked?: boolean;
+    /**
+     * 
+     */
+    lastClear?: LastClearResult;
     /**
      * 
      */
@@ -81,10 +105,14 @@ export function VerificationResultFromJSONTyped(json: any, ignoreDiscriminator: 
         
             ...json,
         'acceptsAll': json['acceptsAll'],
+        'answer': json['answer'] == null ? undefined : json['answer'],
         'cached': json['cached'] == null ? undefined : json['cached'],
         'cachePolicy': json['cachePolicy'] == null ? undefined : json['cachePolicy'],
         'catchAll': json['catchAll'],
+        'checkedAt': json['checkedAt'] == null ? undefined : json['checkedAt'],
         'disposable': json['disposable'],
+        'disposableChecked': json['disposableChecked'] == null ? undefined : json['disposableChecked'],
+        'lastClear': json['lastClear'] == null ? undefined : LastClearResultFromJSON(json['lastClear']),
         'mxHost': json['mxHost'] == null ? undefined : json['mxHost'],
         'resolvedIp': json['resolvedIp'] == null ? undefined : json['resolvedIp'],
         'score': json['score'] == null ? undefined : json['score'],
@@ -105,10 +133,14 @@ export function VerificationResultToJSONTyped(value?: VerificationResult | null,
         
             ...value,
         'acceptsAll': value['acceptsAll'],
+        'answer': value['answer'],
         'cached': value['cached'],
         'cachePolicy': value['cachePolicy'],
         'catchAll': value['catchAll'],
+        'checkedAt': value['checkedAt'],
         'disposable': value['disposable'],
+        'disposableChecked': value['disposableChecked'],
+        'lastClear': LastClearResultToJSON(value['lastClear']),
         'mxHost': value['mxHost'],
         'resolvedIp': value['resolvedIp'],
         'score': value['score'],

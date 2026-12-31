@@ -28,6 +28,10 @@ export interface NamePattern {
      * 
      */
     score: number;
+    /**
+     * 
+     */
+    seen?: number;
 }
 
 /**
@@ -52,6 +56,7 @@ export function NamePatternFromJSONTyped(json: any, ignoreDiscriminator: boolean
             ...json,
         'pattern': json['pattern'],
         'score': json['score'],
+        'seen': json['seen'] == null ? undefined : json['seen'],
     };
 }
 
@@ -69,6 +74,7 @@ export function NamePatternToJSONTyped(value?: NamePattern | null, ignoreDiscrim
             ...value,
         'pattern': value['pattern'],
         'score': value['score'],
+        'seen': value['seen'],
     };
 }
 

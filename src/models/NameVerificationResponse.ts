@@ -49,11 +49,31 @@ export interface NameVerificationResponse {
     /**
      * 
      */
+    message?: string;
+    /**
+     * 
+     */
+    nextRetryAt?: string;
+    /**
+     * 
+     */
     patterns: Array<NamePattern>;
     /**
      * 
      */
     results: Array<NameVerificationItem>;
+    /**
+     * 
+     */
+    retryAfterSeconds?: number;
+    /**
+     * Known values: queued, processing. Clients preserve future values.
+     */
+    state?: string;
+    /**
+     * 
+     */
+    updatedAt?: string;
 }
 
 /**
@@ -78,8 +98,13 @@ export function NameVerificationResponseFromJSONTyped(json: any, ignoreDiscrimin
         
             ...json,
         'globalStages': ((json['globalStages'] as Array<any>).map(VerificationStageFromJSON)),
+        'message': json['message'] == null ? undefined : json['message'],
+        'nextRetryAt': json['nextRetryAt'] == null ? undefined : json['nextRetryAt'],
         'patterns': ((json['patterns'] as Array<any>).map(NamePatternFromJSON)),
         'results': ((json['results'] as Array<any>).map(NameVerificationItemFromJSON)),
+        'retryAfterSeconds': json['retryAfterSeconds'] == null ? undefined : json['retryAfterSeconds'],
+        'state': json['state'] == null ? undefined : json['state'],
+        'updatedAt': json['updatedAt'] == null ? undefined : json['updatedAt'],
     };
 }
 
@@ -96,8 +121,13 @@ export function NameVerificationResponseToJSONTyped(value?: NameVerificationResp
         
             ...value,
         'globalStages': ((value['globalStages'] as Array<any>).map(VerificationStageToJSON)),
+        'message': value['message'],
+        'nextRetryAt': value['nextRetryAt'],
         'patterns': ((value['patterns'] as Array<any>).map(NamePatternToJSON)),
         'results': ((value['results'] as Array<any>).map(NameVerificationItemToJSON)),
+        'retryAfterSeconds': value['retryAfterSeconds'],
+        'state': value['state'],
+        'updatedAt': value['updatedAt'],
     };
 }
 
