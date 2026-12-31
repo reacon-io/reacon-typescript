@@ -85,7 +85,7 @@ export interface NamesApiInterface {
     listNamePatternsRequestOpts(requestParameters: ListNamePatternsRequest): Promise<runtime.RequestOpts>;
 
     /**
-     * Returns name patterns ranked by score. domain is required and validated; optional first and last query fields do not alter this static pattern list.
+     * Returns the address patterns of this company, most likely first. seen is how many of its known addresses use the pattern. domain is required and validated; optional first and last query fields do not alter the list.
      * @summary List supported email name patterns
      * @param {string} domain 
      * @param {string} [first] 
@@ -97,7 +97,7 @@ export interface NamesApiInterface {
     listNamePatternsRaw(requestParameters: ListNamePatternsRequest, initOverrides?: runtime.RequestOptions | runtime.InitOverrideFunction): Promise<runtime.ApiResponse<NamePatternsResponse>>;
 
     /**
-     * Returns name patterns ranked by score. domain is required and validated; optional first and last query fields do not alter this static pattern list.
+     * Returns the address patterns of this company, most likely first. seen is how many of its known addresses use the pattern. domain is required and validated; optional first and last query fields do not alter the list.
      * List supported email name patterns
      */
     listNamePatterns(requestParameters: ListNamePatternsRequest, initOverrides?: runtime.RequestOptions | runtime.InitOverrideFunction): Promise<NamePatternsResponse>;
@@ -115,7 +115,7 @@ export interface NamesApiInterface {
     verifyNameRequestOpts(requestParameters: VerifyNameRequest): Promise<runtime.RequestOpts>;
 
     /**
-     * Verifies candidate addresses built from sanitized first and last names. JSON returns patterns, globalStages and results. With Accept: text/event-stream, events contain stages or individual pattern verdicts; ordinary completion is clean EOF, with no aggregate final marker. When no candidates can be built, the stream instead emits a result envelope and ends. Errors can describe individual candidates; an error event is not universally terminal. The operation may consume credits; never reconnect or replay automatically.
+     * Checks up to 6 likely addresses of one person, in the order the company usually writes its addresses. It costs 1 credit when an address is confirmed (verdict deliverable), at most once per team and calendar month (UTC), and nothing otherwise. accepts_all means the company takes every address, so none can be confirmed; unknown means no clear answer. JSON returns patterns, globalStages and results. When the mail server has not answered after about 20 seconds, JSON returns HTTP 202 with state and retryAfterSeconds, and every verdict unknown: always look at the HTTP status, because these results are not final: do not store them, and send the same request again to join the check. A 202 is never charged. HTTP 429 and 503 carry Retry-After; at least 15 requests per second and 500 per minute are accepted per API key. With Accept: text/event-stream, events contain stages or individual pattern verdicts; ordinary completion is clean EOF, with no aggregate final marker. When no candidates can be built, the stream instead emits a result envelope and ends. An error event ends the stream. The operation may consume credits; never reconnect or replay automatically. Without a running paid plan or paid credits, the person who owns the API key may first have to verify a phone number: then the answer is 403 with code PHONE_VERIFICATION_REQUIRED, and nothing is charged.
      * @summary Verify name-based email patterns
      * @param {string} domain 
      * @param {string} [first] 
@@ -129,7 +129,7 @@ export interface NamesApiInterface {
     verifyNameRaw(requestParameters: VerifyNameRequest, initOverrides?: runtime.RequestOptions | runtime.InitOverrideFunction): Promise<runtime.ApiResponse<NameVerificationResponse>>;
 
     /**
-     * Verifies candidate addresses built from sanitized first and last names. JSON returns patterns, globalStages and results. With Accept: text/event-stream, events contain stages or individual pattern verdicts; ordinary completion is clean EOF, with no aggregate final marker. When no candidates can be built, the stream instead emits a result envelope and ends. Errors can describe individual candidates; an error event is not universally terminal. The operation may consume credits; never reconnect or replay automatically.
+     * Checks up to 6 likely addresses of one person, in the order the company usually writes its addresses. It costs 1 credit when an address is confirmed (verdict deliverable), at most once per team and calendar month (UTC), and nothing otherwise. accepts_all means the company takes every address, so none can be confirmed; unknown means no clear answer. JSON returns patterns, globalStages and results. When the mail server has not answered after about 20 seconds, JSON returns HTTP 202 with state and retryAfterSeconds, and every verdict unknown: always look at the HTTP status, because these results are not final: do not store them, and send the same request again to join the check. A 202 is never charged. HTTP 429 and 503 carry Retry-After; at least 15 requests per second and 500 per minute are accepted per API key. With Accept: text/event-stream, events contain stages or individual pattern verdicts; ordinary completion is clean EOF, with no aggregate final marker. When no candidates can be built, the stream instead emits a result envelope and ends. An error event ends the stream. The operation may consume credits; never reconnect or replay automatically. Without a running paid plan or paid credits, the person who owns the API key may first have to verify a phone number: then the answer is 403 with code PHONE_VERIFICATION_REQUIRED, and nothing is charged.
      * Verify name-based email patterns
      */
     verifyName(requestParameters: VerifyNameRequest, initOverrides?: runtime.RequestOptions | runtime.InitOverrideFunction): Promise<NameVerificationResponse>;
@@ -184,7 +184,7 @@ export class NamesApi extends runtime.BaseAPI implements NamesApiInterface {
     }
 
     /**
-     * Returns name patterns ranked by score. domain is required and validated; optional first and last query fields do not alter this static pattern list.
+     * Returns the address patterns of this company, most likely first. seen is how many of its known addresses use the pattern. domain is required and validated; optional first and last query fields do not alter the list.
      * List supported email name patterns
      */
     async listNamePatternsRaw(requestParameters: ListNamePatternsRequest, initOverrides?: runtime.RequestOptions | runtime.InitOverrideFunction): Promise<runtime.ApiResponse<NamePatternsResponse>> {
@@ -195,7 +195,7 @@ export class NamesApi extends runtime.BaseAPI implements NamesApiInterface {
     }
 
     /**
-     * Returns name patterns ranked by score. domain is required and validated; optional first and last query fields do not alter this static pattern list.
+     * Returns the address patterns of this company, most likely first. seen is how many of its known addresses use the pattern. domain is required and validated; optional first and last query fields do not alter the list.
      * List supported email name patterns
      */
     async listNamePatterns(requestParameters: ListNamePatternsRequest, initOverrides?: runtime.RequestOptions | runtime.InitOverrideFunction): Promise<NamePatternsResponse> {
@@ -254,7 +254,7 @@ export class NamesApi extends runtime.BaseAPI implements NamesApiInterface {
     }
 
     /**
-     * Verifies candidate addresses built from sanitized first and last names. JSON returns patterns, globalStages and results. With Accept: text/event-stream, events contain stages or individual pattern verdicts; ordinary completion is clean EOF, with no aggregate final marker. When no candidates can be built, the stream instead emits a result envelope and ends. Errors can describe individual candidates; an error event is not universally terminal. The operation may consume credits; never reconnect or replay automatically.
+     * Checks up to 6 likely addresses of one person, in the order the company usually writes its addresses. It costs 1 credit when an address is confirmed (verdict deliverable), at most once per team and calendar month (UTC), and nothing otherwise. accepts_all means the company takes every address, so none can be confirmed; unknown means no clear answer. JSON returns patterns, globalStages and results. When the mail server has not answered after about 20 seconds, JSON returns HTTP 202 with state and retryAfterSeconds, and every verdict unknown: always look at the HTTP status, because these results are not final: do not store them, and send the same request again to join the check. A 202 is never charged. HTTP 429 and 503 carry Retry-After; at least 15 requests per second and 500 per minute are accepted per API key. With Accept: text/event-stream, events contain stages or individual pattern verdicts; ordinary completion is clean EOF, with no aggregate final marker. When no candidates can be built, the stream instead emits a result envelope and ends. An error event ends the stream. The operation may consume credits; never reconnect or replay automatically. Without a running paid plan or paid credits, the person who owns the API key may first have to verify a phone number: then the answer is 403 with code PHONE_VERIFICATION_REQUIRED, and nothing is charged.
      * Verify name-based email patterns
      */
     async verifyNameRaw(requestParameters: VerifyNameRequest, initOverrides?: runtime.RequestOptions | runtime.InitOverrideFunction): Promise<runtime.ApiResponse<NameVerificationResponse>> {
@@ -265,7 +265,7 @@ export class NamesApi extends runtime.BaseAPI implements NamesApiInterface {
     }
 
     /**
-     * Verifies candidate addresses built from sanitized first and last names. JSON returns patterns, globalStages and results. With Accept: text/event-stream, events contain stages or individual pattern verdicts; ordinary completion is clean EOF, with no aggregate final marker. When no candidates can be built, the stream instead emits a result envelope and ends. Errors can describe individual candidates; an error event is not universally terminal. The operation may consume credits; never reconnect or replay automatically.
+     * Checks up to 6 likely addresses of one person, in the order the company usually writes its addresses. It costs 1 credit when an address is confirmed (verdict deliverable), at most once per team and calendar month (UTC), and nothing otherwise. accepts_all means the company takes every address, so none can be confirmed; unknown means no clear answer. JSON returns patterns, globalStages and results. When the mail server has not answered after about 20 seconds, JSON returns HTTP 202 with state and retryAfterSeconds, and every verdict unknown: always look at the HTTP status, because these results are not final: do not store them, and send the same request again to join the check. A 202 is never charged. HTTP 429 and 503 carry Retry-After; at least 15 requests per second and 500 per minute are accepted per API key. With Accept: text/event-stream, events contain stages or individual pattern verdicts; ordinary completion is clean EOF, with no aggregate final marker. When no candidates can be built, the stream instead emits a result envelope and ends. An error event ends the stream. The operation may consume credits; never reconnect or replay automatically. Without a running paid plan or paid credits, the person who owns the API key may first have to verify a phone number: then the answer is 403 with code PHONE_VERIFICATION_REQUIRED, and nothing is charged.
      * Verify name-based email patterns
      */
     async verifyName(requestParameters: VerifyNameRequest, initOverrides?: runtime.RequestOptions | runtime.InitOverrideFunction): Promise<NameVerificationResponse> {

@@ -20,6 +20,13 @@ import {
     VerificationResultToJSON,
     VerificationResultToJSONTyped,
 } from './VerificationResult.js';
+import type { VerificationPending } from './VerificationPending.js';
+import {
+    VerificationPendingFromJSON,
+    VerificationPendingFromJSONTyped,
+    VerificationPendingToJSON,
+    VerificationPendingToJSONTyped,
+} from './VerificationPending.js';
 import type { BatchVerificationError } from './BatchVerificationError.js';
 import {
     BatchVerificationErrorFromJSON,
@@ -36,7 +43,7 @@ import {
 } from './VerificationStage.js';
 
 /**
- * Each item has either result or error. An item failure does not change the batch HTTP 200 status.
+ * Each item has one of result, pending or error. pending means the mail server has not answered yet: send that address again after retryAfterSeconds. An item failure does not change the batch HTTP 200 status.
  * @export
  * @interface BatchVerificationItem
  */
@@ -50,6 +57,10 @@ export interface BatchVerificationItem {
      * 
      */
     error?: BatchVerificationError;
+    /**
+     * 
+     */
+    pending?: VerificationPending;
     /**
      * 
      */
@@ -82,6 +93,7 @@ export function BatchVerificationItemFromJSONTyped(json: any, ignoreDiscriminato
             ...json,
         'email': json['email'],
         'error': json['error'] == null ? undefined : BatchVerificationErrorFromJSON(json['error']),
+        'pending': json['pending'] == null ? undefined : VerificationPendingFromJSON(json['pending']),
         'result': json['result'] == null ? undefined : VerificationResultFromJSON(json['result']),
         'stages': ((json['stages'] as Array<any>).map(VerificationStageFromJSON)),
     };
@@ -101,6 +113,7 @@ export function BatchVerificationItemToJSONTyped(value?: BatchVerificationItem |
             ...value,
         'email': value['email'],
         'error': BatchVerificationErrorToJSON(value['error']),
+        'pending': VerificationPendingToJSON(value['pending']),
         'result': VerificationResultToJSON(value['result']),
         'stages': ((value['stages'] as Array<any>).map(VerificationStageToJSON)),
     };

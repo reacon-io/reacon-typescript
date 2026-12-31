@@ -21,6 +21,10 @@ import { mapValues } from '../runtime.js';
 export interface CapabilityEmailFound {
     [key: string]: any | any;
     /**
+     * The day of the check behind the status, as midnight UTC. Missing when it is not known.
+     */
+    checkedAt?: string;
+    /**
      * 
      */
     confidence: number;
@@ -60,6 +64,7 @@ export function CapabilityEmailFoundFromJSONTyped(json: any, ignoreDiscriminator
     return {
         
             ...json,
+        'checkedAt': json['checkedAt'] == null ? undefined : json['checkedAt'],
         'confidence': json['confidence'],
         'email': json['email'],
         'freshness': json['freshness'],
@@ -79,6 +84,7 @@ export function CapabilityEmailFoundToJSONTyped(value?: CapabilityEmailFound | n
     return {
         
             ...value,
+        'checkedAt': value['checkedAt'],
         'confidence': value['confidence'],
         'email': value['email'],
         'freshness': value['freshness'],

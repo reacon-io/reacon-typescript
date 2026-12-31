@@ -13,6 +13,14 @@
  */
 
 import { mapValues } from '../runtime.js';
+import type { LastClearResult } from './LastClearResult.js';
+import {
+    LastClearResultFromJSON,
+    LastClearResultFromJSONTyped,
+    LastClearResultToJSON,
+    LastClearResultToJSONTyped,
+} from './LastClearResult.js';
+
 /**
  * 
  * @export
@@ -27,11 +35,19 @@ export interface BatchVerificationError {
     /**
      * 
      */
+    lastClear?: LastClearResult;
+    /**
+     * 
+     */
     message: string;
     /**
      * 
      */
     remainingCredits?: number;
+    /**
+     * Seconds to wait before sending the request again; the same as the Retry-After header.
+     */
+    retryAfterSeconds?: number;
     /**
      * 
      */
@@ -60,8 +76,10 @@ export function BatchVerificationErrorFromJSONTyped(json: any, ignoreDiscriminat
         
             ...json,
         'code': json['code'],
+        'lastClear': json['lastClear'] == null ? undefined : LastClearResultFromJSON(json['lastClear']),
         'message': json['message'],
         'remainingCredits': json['remainingCredits'] == null ? undefined : json['remainingCredits'],
+        'retryAfterSeconds': json['retryAfterSeconds'] == null ? undefined : json['retryAfterSeconds'],
         'updatedAt': json['updatedAt'],
     };
 }
@@ -79,8 +97,10 @@ export function BatchVerificationErrorToJSONTyped(value?: BatchVerificationError
         
             ...value,
         'code': value['code'],
+        'lastClear': LastClearResultToJSON(value['lastClear']),
         'message': value['message'],
         'remainingCredits': value['remainingCredits'],
+        'retryAfterSeconds': value['retryAfterSeconds'],
         'updatedAt': value['updatedAt'],
     };
 }

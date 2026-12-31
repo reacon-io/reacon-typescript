@@ -82,6 +82,10 @@ export interface EmailRevealResponseProfile {
     /**
      * 
      */
+    statusCheckedAt?: string | null;
+    /**
+     * 
+     */
     updatedAt?: string;
 }
 
@@ -124,6 +128,7 @@ export function EmailRevealResponseProfileFromJSONTyped(json: any, ignoreDiscrim
         'position': json['position'] === undefined ? undefined : json['position'] === null ? null : json['position'],
         'score': json['score'],
         'status': json['status'],
+        'statusCheckedAt': json['status_checked_at'] === undefined ? undefined : json['status_checked_at'] === null ? null : json['status_checked_at'],
         'updatedAt': json['updated_at'] == null ? undefined : json['updated_at'],
     };
 }
@@ -154,6 +159,7 @@ export function EmailRevealResponseProfileToJSONTyped(value?: EmailRevealRespons
         'position': value['position'],
         'score': value['score'],
         'status': value['status'],
+        'status_checked_at': value['statusCheckedAt'],
         'updated_at': value['updatedAt'],
     };
 }

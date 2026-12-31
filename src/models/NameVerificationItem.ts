@@ -23,6 +23,15 @@ export interface NameVerificationItem {
     /**
      * 
      */
+    checkedAt?: string;
+    /**
+     * 
+     */
+    email?: string;
+    /**
+     * No longer sent: verdict unknown says that an address could not be checked.
+     * @deprecated
+     */
     error?: string;
     /**
      * 
@@ -33,7 +42,7 @@ export interface NameVerificationItem {
      */
     updatedAt: string;
     /**
-     * Known values: deliverable, undeliverable. Clients preserve future values.
+     * Known values: deliverable, undeliverable, accepts_all, unknown. Clients preserve future values.
      */
     verdict: string;
 }
@@ -59,6 +68,8 @@ export function NameVerificationItemFromJSONTyped(json: any, ignoreDiscriminator
     return {
         
             ...json,
+        'checkedAt': json['checkedAt'] == null ? undefined : json['checkedAt'],
+        'email': json['email'] == null ? undefined : json['email'],
         'error': json['error'] == null ? undefined : json['error'],
         'id': json['id'],
         'updatedAt': json['updatedAt'],
@@ -78,6 +89,8 @@ export function NameVerificationItemToJSONTyped(value?: NameVerificationItem | n
     return {
         
             ...value,
+        'checkedAt': value['checkedAt'],
+        'email': value['email'],
         'error': value['error'],
         'id': value['id'],
         'updatedAt': value['updatedAt'],

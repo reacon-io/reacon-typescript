@@ -56,6 +56,10 @@ export interface ProductPerson {
      */
     position: string | null;
     /**
+     * The day of the check behind verificationStatus, as midnight UTC. Check an address again when it is older than 30 days.
+     */
+    verificationCheckedAt?: string | null;
+    /**
      * 
      */
     verificationStatus: string | null;
@@ -97,6 +101,7 @@ export function ProductPersonFromJSONTyped(json: any, ignoreDiscriminator: boole
         'location': json['location'],
         'phone': json['phone'],
         'position': json['position'],
+        'verificationCheckedAt': json['verificationCheckedAt'] === undefined ? undefined : json['verificationCheckedAt'] === null ? null : json['verificationCheckedAt'],
         'verificationStatus': json['verificationStatus'],
     };
 }
@@ -121,6 +126,7 @@ export function ProductPersonToJSONTyped(value?: ProductPerson | null, ignoreDis
         'location': value['location'],
         'phone': value['phone'],
         'position': value['position'],
+        'verificationCheckedAt': value['verificationCheckedAt'],
         'verificationStatus': value['verificationStatus'],
     };
 }

@@ -27,6 +27,10 @@ export interface GetLeadResponseLeadVerification {
      * 
      */
     status: string | null;
+    /**
+     * 
+     */
+    verifiedAt?: string | null;
 }
 
 /**
@@ -50,6 +54,7 @@ export function GetLeadResponseLeadVerificationFromJSONTyped(json: any, ignoreDi
         
         'confidenceScore': json['confidence_score'],
         'status': json['status'],
+        'verifiedAt': json['verified_at'] === undefined ? undefined : json['verified_at'] === null ? null : json['verified_at'],
     };
 }
 
@@ -66,6 +71,7 @@ export function GetLeadResponseLeadVerificationToJSONTyped(value?: GetLeadRespon
         
         'confidence_score': value['confidenceScore'],
         'status': value['status'],
+        'verified_at': value['verifiedAt'],
     };
 }
 
