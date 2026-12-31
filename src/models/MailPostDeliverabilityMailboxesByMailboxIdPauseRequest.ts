@@ -20,7 +20,7 @@ import { mapValues } from '../runtime.js';
  */
 export interface MailPostDeliverabilityMailboxesByMailboxIdPauseRequest {
     /**
-     * 
+     * Additional server validation applies; this structural schema does not express every contextual or cross-field rule.
      */
     reason?: string;
 }
