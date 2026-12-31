@@ -95,7 +95,7 @@ export interface DomainsApiInterface {
     getDomainCompanyContextRequestOpts(requestParameters: GetDomainCompanyContextRequest): Promise<runtime.RequestOpts>;
 
     /**
-     * Returns the normalized company context and up to ten jobs. company is null when no company context exists.
+     * Returns the normalized company context and up to ten jobs. company is null when no company context exists. accounts holds the platforms where email addresses of the domain are known to have an account, from the last 30 days, with their groups: never which address. It is given only when enough addresses have one, so that it does not point to a person, and absent otherwise.
      * @summary Get company context for a domain
      * @param {string} domain 
      * @param {*} [options] Override http request option.
@@ -105,7 +105,7 @@ export interface DomainsApiInterface {
     getDomainCompanyContextRaw(requestParameters: GetDomainCompanyContextRequest, initOverrides?: runtime.RequestOptions | runtime.InitOverrideFunction): Promise<runtime.ApiResponse<DomainCompanyContext>>;
 
     /**
-     * Returns the normalized company context and up to ten jobs. company is null when no company context exists.
+     * Returns the normalized company context and up to ten jobs. company is null when no company context exists. accounts holds the platforms where email addresses of the domain are known to have an account, from the last 30 days, with their groups: never which address. It is given only when enough addresses have one, so that it does not point to a person, and absent otherwise.
      * Get company context for a domain
      */
     getDomainCompanyContext(requestParameters: GetDomainCompanyContextRequest, initOverrides?: runtime.RequestOptions | runtime.InitOverrideFunction): Promise<DomainCompanyContext>;
@@ -224,7 +224,7 @@ export class DomainsApi extends runtime.BaseAPI implements DomainsApiInterface {
     }
 
     /**
-     * Returns the normalized company context and up to ten jobs. company is null when no company context exists.
+     * Returns the normalized company context and up to ten jobs. company is null when no company context exists. accounts holds the platforms where email addresses of the domain are known to have an account, from the last 30 days, with their groups: never which address. It is given only when enough addresses have one, so that it does not point to a person, and absent otherwise.
      * Get company context for a domain
      */
     async getDomainCompanyContextRaw(requestParameters: GetDomainCompanyContextRequest, initOverrides?: runtime.RequestOptions | runtime.InitOverrideFunction): Promise<runtime.ApiResponse<DomainCompanyContext>> {
@@ -235,7 +235,7 @@ export class DomainsApi extends runtime.BaseAPI implements DomainsApiInterface {
     }
 
     /**
-     * Returns the normalized company context and up to ten jobs. company is null when no company context exists.
+     * Returns the normalized company context and up to ten jobs. company is null when no company context exists. accounts holds the platforms where email addresses of the domain are known to have an account, from the last 30 days, with their groups: never which address. It is given only when enough addresses have one, so that it does not point to a person, and absent otherwise.
      * Get company context for a domain
      */
     async getDomainCompanyContext(requestParameters: GetDomainCompanyContextRequest, initOverrides?: runtime.RequestOptions | runtime.InitOverrideFunction): Promise<DomainCompanyContext> {

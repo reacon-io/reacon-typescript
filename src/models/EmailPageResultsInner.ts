@@ -60,6 +60,10 @@ export interface EmailPageResultsInner {
      */
     fullName?: string | null;
     /**
+     * Whether this email is known to have an account on a platform, from the last 30 days. Web insights says where. false: none is known.
+     */
+    hasAccounts?: boolean;
+    /**
      * 
      */
     id: string;
@@ -153,6 +157,7 @@ export function EmailPageResultsInnerFromJSONTyped(json: any, ignoreDiscriminato
         'firstName': json['first_name'] === undefined ? undefined : json['first_name'] === null ? null : json['first_name'],
         'firstSeen': json['first_seen'],
         'fullName': json['full_name'] === undefined ? undefined : json['full_name'] === null ? null : json['full_name'],
+        'hasAccounts': json['has_accounts'] == null ? undefined : json['has_accounts'],
         'id': json['id'],
         'lastName': json['last_name'] === undefined ? undefined : json['last_name'] === null ? null : json['last_name'],
         'lastSeen': json['last_seen'],
@@ -189,6 +194,7 @@ export function EmailPageResultsInnerToJSONTyped(value?: EmailPageResultsInner |
         'first_name': value['firstName'],
         'first_seen': value['firstSeen'],
         'full_name': value['fullName'],
+        'has_accounts': value['hasAccounts'],
         'id': value['id'],
         'last_name': value['lastName'],
         'last_seen': value['lastSeen'],

@@ -20,6 +20,13 @@ import {
     DomainCompanyContextCompanyToJSON,
     DomainCompanyContextCompanyToJSONTyped,
 } from './DomainCompanyContextCompany.js';
+import type { InsightAccounts } from './InsightAccounts.js';
+import {
+    InsightAccountsFromJSON,
+    InsightAccountsFromJSONTyped,
+    InsightAccountsToJSON,
+    InsightAccountsToJSONTyped,
+} from './InsightAccounts.js';
 
 /**
  * 
@@ -28,6 +35,10 @@ import {
  */
 export interface DomainCompanyContext {
     [key: string]: any | any;
+    /**
+     * 
+     */
+    accounts?: InsightAccounts;
     /**
      * 
      */
@@ -58,6 +69,7 @@ export function DomainCompanyContextFromJSONTyped(json: any, ignoreDiscriminator
     return {
         
             ...json,
+        'accounts': json['accounts'] == null ? undefined : InsightAccountsFromJSON(json['accounts']),
         'company': DomainCompanyContextCompanyFromJSON(json['company']),
         'domain': json['domain'],
     };
@@ -75,6 +87,7 @@ export function DomainCompanyContextToJSONTyped(value?: DomainCompanyContext | n
     return {
         
             ...value,
+        'accounts': InsightAccountsToJSON(value['accounts']),
         'company': DomainCompanyContextCompanyToJSON(value['company']),
         'domain': value['domain'],
     };
