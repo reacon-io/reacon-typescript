@@ -65,6 +65,10 @@ export interface VerificationResult {
      */
     lastClear?: LastClearResult;
     /**
+     * Sent as true when the mailbox exists but is full: it takes no mail right now. status is then risky and answer is retryable, and the check is free. Try again in a week. Missing means that nothing is known about it.
+     */
+    mailboxFull?: boolean;
+    /**
      * 
      */
     mxHost?: string;
@@ -113,6 +117,7 @@ export function VerificationResultFromJSONTyped(json: any, ignoreDiscriminator: 
         'disposable': json['disposable'],
         'disposableChecked': json['disposableChecked'] == null ? undefined : json['disposableChecked'],
         'lastClear': json['lastClear'] == null ? undefined : LastClearResultFromJSON(json['lastClear']),
+        'mailboxFull': json['mailboxFull'] == null ? undefined : json['mailboxFull'],
         'mxHost': json['mxHost'] == null ? undefined : json['mxHost'],
         'resolvedIp': json['resolvedIp'] == null ? undefined : json['resolvedIp'],
         'score': json['score'] == null ? undefined : json['score'],
@@ -141,6 +146,7 @@ export function VerificationResultToJSONTyped(value?: VerificationResult | null,
         'disposable': value['disposable'],
         'disposableChecked': value['disposableChecked'],
         'lastClear': LastClearResultToJSON(value['lastClear']),
+        'mailboxFull': value['mailboxFull'],
         'mxHost': value['mxHost'],
         'resolvedIp': value['resolvedIp'],
         'score': value['score'],
