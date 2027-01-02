@@ -68,6 +68,10 @@ export interface EmailPageResultsInner {
      */
     id: string;
     /**
+     * Whether your team has Web insights of this email open: asking for them again takes no credits. It says nothing about other teams.
+     */
+    insightsOpen?: boolean;
+    /**
      * 
      */
     lastName?: string | null;
@@ -159,6 +163,7 @@ export function EmailPageResultsInnerFromJSONTyped(json: any, ignoreDiscriminato
         'fullName': json['full_name'] === undefined ? undefined : json['full_name'] === null ? null : json['full_name'],
         'hasAccounts': json['has_accounts'] == null ? undefined : json['has_accounts'],
         'id': json['id'],
+        'insightsOpen': json['insights_open'] == null ? undefined : json['insights_open'],
         'lastName': json['last_name'] === undefined ? undefined : json['last_name'] === null ? null : json['last_name'],
         'lastSeen': json['last_seen'],
         'linkedin': json['linkedin'] === undefined ? undefined : json['linkedin'] === null ? null : json['linkedin'],
@@ -196,6 +201,7 @@ export function EmailPageResultsInnerToJSONTyped(value?: EmailPageResultsInner |
         'full_name': value['fullName'],
         'has_accounts': value['hasAccounts'],
         'id': value['id'],
+        'insights_open': value['insightsOpen'],
         'last_name': value['lastName'],
         'last_seen': value['lastSeen'],
         'linkedin': value['linkedin'],
